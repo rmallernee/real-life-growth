@@ -19,10 +19,15 @@ button,input,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer}
 .bar{height:16px;background:#e3e6ff;border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sun));border-radius:99px;transition:width .6s}
 h3{font-size:19px;font-weight:900;margin:22px 4px 10px}
+h4{font-size:16px;font-weight:900;margin:18px 0 8px}
 .card{background:#fff;border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:0 4px 0 #d3d8ff}
 .quest{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 #d3d8ff;font-weight:800}
 .quest .e{font-size:30px}.quest span.g{flex:1}.quest small{display:block;color:var(--mut);font-weight:700}
 .quest.done{background:#d6fbef;box-shadow:0 4px 0 #9fe8d2;opacity:.85}
+.quest.vid{background:#f4f1ff}
+.spons{display:block;width:100%;text-align:left;background:#fff8e1;border:3px dashed var(--sun);border-radius:20px;padding:12px 14px;margin-bottom:10px;font-weight:800}
+.spons small{display:block;color:var(--mut);font-weight:700}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);border-radius:99px;font-size:11px;font-weight:900;padding:2px 8px;margin-bottom:4px;text-transform:uppercase}
 .btn{background:var(--sun);color:var(--ink);font-weight:900;border-radius:18px;padding:14px 18px;box-shadow:0 5px 0 #d9a21a;width:100%;font-size:18px}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d9a21a}
 .btn.s{background:#fff;box-shadow:0 4px 0 #d3d8ff;font-size:15px;padding:10px 14px;width:auto}
@@ -55,7 +60,41 @@ details{background:#fff;border-radius:20px;padding:14px;margin-top:16px}summary{
 <script>
 "use strict";
 const STORE="realLifeGrowth.family.v3";
-// skill: [emoji, keyword pattern]. Keywords match the START of a word (read -> reading).
+
+/* ===== OWNER SETTINGS: edit these ===== */
+const AD_EMAIL="ads@yourdomain.com"; // where local businesses contact you
+// One entry per paying business. skill must match a skill name exactly. Set demo:false for real ads.
+const SPONSORS=[
+ {skill:"Baseball",name:"Sample Batting Cages",blurb:"Youth hitting lessons, first session free",url:"https://example.com",demo:true},
+ {skill:"Cooking",name:"Sample Kids Kitchen",blurb:"Saturday cooking classes for ages 6-12",url:"https://example.com",demo:true},
+ {skill:"Music",name:"Sample Music Studio",blurb:"Beginner piano and guitar lessons",url:"https://example.com",demo:true}
+];
+// Hand-picked videos you have reviewed. Format: Skill:[["Title","https://youtube.com/watch?v=..."]]
+const VIDEOS={};
+// Directory listings. free:true = free place/program. tier: listed ($25) | featured ($75) | spotlight ($150). demo:true marks fake examples.
+const LOCAL=[
+ {skill:"Reading",free:true,tier:"listed",name:"Sample Public Library Story Hour",blurb:"Tuesdays 10am, ages 3-8, no signup",url:"https://example.com",demo:true},
+ {skill:"Soccer",free:true,tier:"listed",name:"Sample City Park Open Fields",blurb:"Open to the public, goals set up on weekends",url:"https://example.com",demo:true},
+ {skill:"Basketball",free:true,tier:"listed",name:"Sample Rec Center Open Gym",blurb:"Free youth open gym Saturdays 9-11am",url:"https://example.com",demo:true},
+ {skill:"God Relationship",free:true,tier:"listed",name:"Sample Community Kids Club",blurb:"Wednesday evening games, songs and Bible stories",url:"https://example.com",demo:true},
+ {skill:"Nature & Outdoors",free:true,tier:"listed",name:"Sample Nature Trail",blurb:"Free guided kid hikes the first Sunday monthly",url:"https://example.com",demo:true},
+ {skill:"Baseball",price:"$35 / 30-min lesson",tier:"spotlight",name:"Sample Batting Cages & Lessons",blurb:"Hitting and fielding with former college players",url:"https://example.com",demo:true},
+ {skill:"Cooking",price:"$20 / class",tier:"featured",name:"Sample Kids Kitchen",blurb:"Saturday classes for ages 6-12, all supplies included",url:"https://example.com",demo:true},
+ {skill:"Music",price:"$30 / lesson",tier:"featured",name:"Sample Music Studio",blurb:"Piano, guitar and drums for beginners",url:"https://example.com",demo:true},
+ {skill:"Swimming",price:"$25 / lesson",tier:"listed",name:"Sample Swim School",blurb:"Small groups, ages 4 and up",url:"https://example.com",demo:true},
+ {skill:"Dance",price:"$18 / class",tier:"listed",name:"Sample Dance Academy",blurb:"Ballet, hip hop and tumbling",url:"https://example.com",demo:true},
+ {skill:"Martial Arts",price:"$89 / month",tier:"listed",name:"Sample Karate Dojo",blurb:"First two weeks free, uniform included",url:"https://example.com",demo:true},
+ {skill:"Art & Creativity",price:"$15 / class",tier:"listed",name:"Sample Art Studio",blurb:"Drawing and painting, ages 5-14",url:"https://example.com",demo:true},
+ {skill:"Golf",price:"$40 / clinic",tier:"listed",name:"Sample Junior Golf Clinic",blurb:"Putting and swing basics, clubs provided",url:"https://example.com",demo:true},
+ {skill:"Math",price:"$30 / session",tier:"featured",name:"Sample Math Tutors",blurb:"Friendly one-on-one help, grades 1-8",url:"https://example.com",demo:true}
+];
+const TRACK_URL=""; // later: your own server address for anonymous listing counts
+const STATS_KEY="rlg.stats";
+function track(n,e){try{const s=JSON.parse(localStorage.getItem(STATS_KEY))||{};const r=s[n]||(s[n]={v:0,t:0});r[e==="tap"?"t":"v"]++;localStorage.setItem(STATS_KEY,JSON.stringify(s));if(TRACK_URL&&navigator.sendBeacon)navigator.sendBeacon(TRACK_URL,JSON.stringify({l:n,e:e,d:new Date().toISOString().slice(0,10)}))}catch(x){}}
+const seen=l=>l.forEach(x=>track(x.name,"view"));
+const TIERS=[["Listed","$25/mo","Your name, posted prices and link in the Near me list, plus a monthly report"],["Featured","$75/mo","Top of the list, plus shown on your skill's page"],["Spotlight","$150/mo","Everything in Featured, plus the Home screen"]];
+/* ====================================== */
+
 const SK={"Reading":["📖","read|book|story|chapter|library"],"Writing":["✏️","writ|essay|journal|poem|letter"],"Math":["🔢","math|fraction|multipl|divid|equation|calculat|count"],"Science":["🔬","science|experiment|planet|weather|research"],"History":["🏛️","histor|ancient|timeline"],"Art & Creativity":["🎨","draw|paint|art\\b|craft|colou?r|sketch"],"Music":["🎵","music|song|sing|piano|guitar|drum|choir"],"Sportsmanship":["🤝","sportsmanship|good sport|congratulat"],"Teamwork":["👥","team|together|group"],"Leadership":["🧭","lead|captain|organiz"],"Communication":["💬","talk|conversation|discuss|presentation|speech"],"Problem Solving":["🧩","puzzle|solve|figure out|fix"],"Critical Thinking":["🤔","think|logic|debate|compare"],"Focus":["🎯","focus|concentrat|study|homework"],"Discipline":["💪","routine|every day|stuck with|kept going"],"Responsibility":["✅","chore|responsib|pack|clean|tidy|laundry"],"Kindness":["💛","kind|nice to|share|compliment|encourag"],"Helping Others":["🙌","help|volunteer|serve"],"God Relationship":["🙏","god|jesus|bible|pray|church|worship|faith|devotion|scripture|sunday school"],"Cooking":["🍳","cook|bake|recipe|meal|dinner|sandwich|smoothie"],"Building & Making":["🧱","build|built|lego|invent|construct"],"Technology":["💻","comput|code|coding|robot|tablet|program"],"Nature & Outdoors":["🌳","outside|garden|hike|camp|nature|woods|park|animal|bird"],"Fitness":["🏃","workout|exercise|stretch|fitness|push-?ups"],"Strength":["🏋️","strength|lift|weights"],"Speed":["⚡","sprint|race|fast"],"Coordination":["🤸","coordinat"],"Balance":["⚖️","balance"],"Sports Strategy":["♟️","strateg|chess|game plan"],
 "Baseball":["⚾","baseball|softball|batting|pitch|catcher|home run"],"Basketball":["🏀","basketball|hoops|dribbl|layup|free throw"],"Football":["🏈","football|touchdown|quarterback|tackle"],"Soccer":["⚽","soccer|goalie"],"Golf":["⛳","golf|putt"],"Tennis":["🎾","tennis|forehand|backhand"],"Swimming":["🏊","swim|swam"],"Running":["👟","run\\b|running|jog|ran\\b"],"Dance":["💃","danc|ballet"],"Gymnastics":["🤸","gymnastic|cartwheel|handstand"],"Martial Arts":["🥋","karate|judo|taekwondo|martial"],"Cycling":["🚴","bike|cycling|bicycle"]};
 const BASE=Object.keys(SK).slice(0,28);
@@ -64,8 +103,9 @@ const PETS={boy:"🧒",girl:"👧",lion:"🦁",tiger:"🐯",wolf:"🐺",bear:"�
 const TITLES=["Tiny Egg","Little Hatchling","Growing Explorer","Brave Adventurer","Skill Builder","Trailblazer","Confident Explorer","Creative Adventurer","Courageous Learner","Rising Champion","Young Trailblazer","Focused Achiever","Skilled Adventurer","Resilient Hero","Rising Star","Hero in Training","Brave Hero","Super Skill Builder","Champion in Training","Legend in the Making","SUPERHERO","Superhero Mentor","Elite Champion","Master Adventurer","Legendary Hero","Champion Hero"];
 const TH=Array.from({length:26},(_,i)=>i?Math.round(40*Math.pow(i,1.42)):0);
 const QUESTS=[["Read for 10 minutes","Reading"],["Help with a chore","Responsibility"],["Do something kind for someone","Kindness"],["Draw something you see","Art & Creativity"],["Play outside for 15 minutes","Nature & Outdoors"],["Help make a meal","Cooking"],["Practice a sport","Fitness"],["Build something","Building & Making"],["Write 3 sentences","Writing"],["Solve a puzzle","Problem Solving"],["Say a prayer of thanks","God Relationship"],["Count coins or measure something","Math"]];
-const IDEAS={"Reading":["Read for 10 minutes","Read aloud to someone","Learn 3 facts about a topic"],"Cooking":["Make a sandwich","Crack eggs into a bowl","Help with dinner"],"Baseball":["Play catch for 10 minutes","Hit off a tee","Field 10 ground balls"],"Math":["Count coins","Measure a recipe","Solve 5 mental math problems"],"Kindness":["Give a compliment","Make a card","Invite someone to play"],"God Relationship":["Read a short Bible passage","Pray for someone","Learn a worship song"]};
-const ideas=n=>IDEAS[n]||["Try a beginner "+n.toLowerCase()+" activity","Practice "+n.toLowerCase()+" for 10 minutes","Teach someone what you learned"];
+const IDEAS={"Reading":["Read for 10 minutes","Read aloud to someone","Learn 3 facts about a topic","Pick a new book at the library","Act out your favorite scene"],"Writing":["Write 3 sentences about your day","Write a thank-you note","Start a story with 'One day...'","Write a silly poem","Keep a 5-line journal"],"Math":["Count coins","Measure a recipe","Solve 5 mental math problems","Find shapes around the house","Play a math card game"],"Science":["Mix baking soda and vinegar","Watch the weather and predict tomorrow","Grow a bean in a cup","Sort rocks or leaves","Ask 'why?' and look up the answer"],"Art & Creativity":["Draw something you see","Make a collage from magazines","Paint with a sponge","Build a cardboard creation","Draw a comic of 4 panels"],"Music":["Learn a new song","Clap a rhythm and repeat it","Make an instrument from household items","Sing with a family member","Practice an instrument for 10 minutes"],"Kindness":["Give a compliment","Make a card","Invite someone to play","Share a toy or snack","Help someone without being asked"],"Responsibility":["Make your bed","Pack your own bag","Feed a pet","Fold laundry","Clean up your toys"],"Cooking":["Make a sandwich","Crack eggs into a bowl","Help with dinner","Make a fruit smoothie","Set the table"],"Baseball":["Play catch for 10 minutes","Hit off a tee","Field 10 ground balls","Practice your throwing stance","Watch a game and name 3 plays"],"Basketball":["Dribble with each hand for 5 minutes","Shoot 20 free throws","Practice layups","Dribble around cones","Play a game of HORSE"],"Soccer":["Juggle the ball","Dribble around cones","Practice passing against a wall","Shoot 10 penalty kicks","Play a small game with a friend"],"Football":["Play catch","Practice a throwing motion","Run a pass route","Learn the positions","Practice a stance and start"],"Golf":["Putt into a cup","Practice your grip","Chip into a bucket","Learn golf etiquette","Play 3 holes of mini golf"],"Tennis":["Bounce a ball on your racket","Hit against a wall","Practice your serve toss","Practice forehand swings","Rally with a friend"],"Swimming":["Practice floating","Kick with a board","Blow bubbles and hold your breath","Learn a new stroke","Swim one full lap"],"Running":["Run for 5 minutes without stopping","Race a friend","Time yourself and beat it","Jog around the block","Try interval sprints"],"Dance":["Learn a new move","Make up a 30-second routine","Dance to your favorite song","Teach someone a move","Practice stretching"],"Gymnastics":["Practice a cartwheel","Hold a balance pose","Try a forward roll","Practice a handstand against a wall","Stretch for 5 minutes"],"Fitness":["Do 10 jumping jacks","Stretch for 5 minutes","Do a family workout","Try a fun obstacle course","Play tag"],"God Relationship":["Read a short Bible passage","Pray for someone","Learn a worship song","Say thank you in prayer","Share what you learned"],"Nature & Outdoors":["Go on a nature walk","Plant a seed","Identify 3 birds or trees","Collect leaves","Build a fort outside"]};
+const GEN=n=>{const k=n.toLowerCase();return["Try a beginner "+k+" activity","Practice "+k+" for 10 minutes","Learn 3 new tips about "+k,"Teach someone what you learned about "+k,"Set a small "+k+" goal and finish it","Do some "+k+" with a friend or family member"]};
+const ideas=n=>[...(IDEAS[n]||[]),...GEN(n)].slice(0,6);
 const BADGES=[["🌱","First steps","Log your first activity",c=>c.activities.length>=1],["🔥","3-day streak","Grow 3 days in a row",c=>streak(c)>=3],["🧠","Curious mind","Grow 5 different skills",c=>c.skills.filter(s=>s.xp>0).length>=5],["⭐","Getting consistent","Log 5 activities",c=>c.activities.length>=5],["💯","Big effort","Earn 100 XP",c=>c.xp>=100],["🦸","Superhero","Reach level 21",c=>lvl(c.xp)>=21]];
 const DAILY_CAP=150;
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -73,7 +113,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fresh=(name,kind)=>({id:uid(),name,kind,skills:BASE.map(n=>({name:n,xp:0})),xp:0,activities:[],challenges:[],qd:{}});
 function norm(c){c.skills=c.skills||[];c.activities=c.activities||[];c.qd=c.qd||{};c.xp=+c.xp||0;c.kind=PETS[c.kind]?c.kind:"boy";c.activities.forEach(a=>a.id=a.id||uid());return c}
 function load(){try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&x.children&&x.children.length){x.children.forEach(norm);return x}}catch(e){}return{children:[fresh("Explorer","boy")],active:null}}
-let db=load(),tab="home",draft={t:"",m:20},picked=new Set,dis=new Set,more=false;
+let db=load(),tab="home",lf="all",draft={t:"",m:20},picked=new Set,dis=new Set,more=false;
 let aid=db.children.some(c=>c.id===db.active)?db.active:db.children[0].id;
 const kid=()=>db.children.find(c=>c.id===aid)||db.children[0];
 function save(){db.active=aid;try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){}}
@@ -111,37 +151,75 @@ function toast(m){const t=document.createElement("div");t.className="toast";t.te
 function questsToday(c){const d=Math.floor(Date.now()/864e5),ids=[0,1,2].map(i=>(d*3+i)%QUESTS.length);if(c.qd.d!==day(Date.now()))c.qd={d:day(Date.now()),ids:[]};return ids}
 function chipList(){const c=kid();if(more)return c.skills.map(s=>s.name);return[...new Set([...match(draft.t),...picked])]}
 function chips(){const l=chipList();return(l.length?l.map(n=>`<button class="chip ${picked.has(n)?"on":""}" data-a="pick" data-v="${esc(n)}">${emoji(n)} ${esc(n)}</button>`).join(""):'<p class="sub">Type what you did and skills will pop up here.</p>')+`<button class="chip" data-a="more">${more?"Show fewer":"＋ More skills"}</button>`}
+
+/* ===== sponsors, videos ===== */
+const sponCard=s=>`<button class="spons" data-a="link" data-n="${esc(s.name)}" data-u="${esc(s.url)}"><span class="tag">${s.demo?"Example ad":"Sponsored"}</span><br>${esc(s.name)}<small>${esc(s.blurb)}</small></button>`;
+const openSlot=n=>`<button class="spons" data-a="link" data-u="mailto:${esc(AD_EMAIL)}?subject=${encodeURIComponent("Advertise on Real Life Growth: "+n)}"><span class="tag">Your business here</span><br>Teach ${esc(n)} locally?<small>Tap to reach out about sponsoring this skill</small></button>`;
+const localCard=x=>`<button class="spons" data-a="link" data-n="${esc(x.name)}" data-u="${esc(x.url)}"><span class="tag" style="background:${x.free?"var(--mint)":"var(--sun)"}">${x.free?"Free":esc(x.price)}</span>${x.tier!=="listed"?' <span class="tag" style="background:var(--grape);color:#fff">Sponsored</span>':""}${x.demo?' <span class="tag" style="background:#e3e6ff">Example</span>':""}<br>${emoji(x.skill)} ${esc(x.name)}<small>${esc(x.blurb)}</small></button>`;
+const sponFor=n=>{const l=[...SPONSORS.filter(s=>s.skill===n).map(sponCard),...LOCAL.filter(x=>x.skill===n).map(localCard)];return l.join("")};
+const yt=n=>"https://www.youtube.com/results?search_query="+encodeURIComponent("how to learn "+n+" for kids beginners");
+const ig=n=>"https://www.instagram.com/explore/tags/kids"+encodeURIComponent(n.toLowerCase().replace(/[^a-z]/g,""))+"/";
+const vidBtn=(t,u,e)=>`<button class="quest vid" data-a="link" data-u="${esc(u)}"><span class="e">${e}</span><span class="g">${esc(t)}</span></button>`;
+function skillView(n){return`<div class="box" style="text-align:left"><div style="text-align:center"><div class="big" style="font-size:56px">${emoji(n)}</div><h2>${esc(n)}</h2></div>
+ <h4>💡 Ways to grow (tap to log one)</h4>${ideas(n).map(i=>`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(n)}"><span class="g">${esc(i)}</span></button>`).join("")}
+ <h4>🎬 Watch &amp; learn</h4><p class="sub" style="margin-bottom:8px">Ask a grown-up to watch with you.</p>
+ ${(VIDEOS[n]||[]).map(v=>vidBtn(v[0],v[1],"▶️")).join("")}${vidBtn("More on YouTube",yt(n),"▶️")}${vidBtn("Ideas on Instagram",ig(n),"📸")}
+ ${sponFor(n)?`<h4>📍 Near you</h4>${sponFor(n)}`:""}
+ <button class="btn s" data-a="close" style="margin-top:10px">Close</button></div>`}
+
+const PRICE={listed:25,featured:75,spotlight:150},hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const bizList=()=>[...SPONSORS.map(s=>({name:s.name,tier:"spotlight"})),...LOCAL.map(x=>({name:x.name,tier:x.tier}))];
+function reportView(n){const b=bizList().find(x=>x.name===n)||bizList()[0],h=hash(b.name),views=300+h%900,taps=Math.round(views*(.06+(h%7)/100)),wk=[0,1,2,3].map(i=>Math.round(views/4*(.7+((h>>>i)%6)/10))),mx=Math.max(...wk),cost=(PRICE[b.tier]/taps).toFixed(2),real=(JSON.parse(localStorage.getItem(STATS_KEY)||"{}"))[b.name]||{v:0,t:0};
+ return`<div class="box" style="text-align:left"><span class="tag">Sample data</span><h2 style="font-size:22px">${esc(b.name)}</h2><p class="sub">Monthly report · ${b.tier} plan</p>
+ <div class="grid" style="margin-top:12px"><div class="sk"><b style="font-size:26px">${views}</b><small>times shown to families</small></div><div class="sk"><b style="font-size:26px">${taps}</b><small>taps to your website</small></div><div class="sk"><b style="font-size:26px">${(taps/views*100).toFixed(1)}%</b><small>tap rate</small></div><div class="sk"><b style="font-size:26px">$${cost}</b><small>cost per family visit</small></div></div>
+ <h4>Views by week</h4>${wk.map((w,i)=>`<div class="row" style="flex-wrap:nowrap;align-items:center;margin:4px 0"><small style="width:48px">Wk ${i+1}</small><div class="bar" style="flex:1;margin:0"><b style="width:${w/mx*100}%"></b></div><small style="width:36px;text-align:right">${w}</small></div>`).join("")}
+ <p class="sub" style="margin-top:12px">Counts are anonymous totals only. No child names or personal info are collected.</p>
+ <p class="sub" style="margin-top:6px">Counted on this device so far: ${real.v} views · ${real.t} taps</p>
+ <h4>See another business</h4><div class="row">${bizList().slice(0,6).map(x=>`<button class="chip ${x.name===b.name?"on":""}" data-a="report" data-v="${esc(x.name)}">${esc(x.name.replace("Sample ",""))}</button>`).join("")}</div>
+ <button class="btn s" data-a="close">Close</button></div>`}
 function view(){const c=kid(),l=lvl(c.xp),p=pet(c);let h="";
  if(tab==="home"){const prev=TH[l-1],nx=l>=26?prev:TH[l],pct=l>=26?100:(c.xp-prev)/(nx-prev)*100,qs=questsToday(c);
+  const sp=SPONSORS.length?SPONSORS[Math.floor(Date.now()/864e5)%SPONSORS.length]:null;
   h=`<div class="top"><h1>🌱 Real Life Growth</h1><div class="chips"><span class="pill">🔥 ${streak(c)} day streak</span><span class="pill">⭐ ${c.xp} XP</span></div></div>
   <div class="hero"><div class="pet">${p.a?`<i>${p.a}</i>`:""}${p.e}</div><h2>${esc(c.name)}</h2><p class="sub">Level ${l} · ${TITLES[l-1]}</p><div class="bar"><b style="width:${pct}%"></b></div><p class="sub">${l>=26?"Max level!":(nx-c.xp)+" XP to level "+(l+1)}</p></div>
   <h3>Today's quests</h3>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}
-  <h3>Recent growth</h3>${c.activities.slice(-3).reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>+${a.xp} XP · ${a.skills.map(esc).join(", ")}</small></div>`).join("")||'<p class="sub" style="padding:0 4px">Nothing yet. Tap the red + to log your first activity!</p>'}`}
+  <h3>Recent growth</h3>${c.activities.slice(-3).reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>+${a.xp} XP · ${a.skills.map(esc).join(", ")}</small></div>`).join("")||'<p class="sub" style="padding:0 4px">Nothing yet. Tap the red + to log your first activity!</p>'}
+  ${sp?`<h3>Near you</h3>${sponCard(sp)}`:""}`}
  if(tab==="log")h=`<div class="page"><h2>What did you do?</h2><textarea id="txt" placeholder="Example: I practiced baseball with Dad and read a book">${esc(draft.t)}</textarea>
   <h3>How long?</h3><div class="row">${[10,20,30,45,60].map(m=>`<button class="chip ${draft.m===m?"on":""}" data-a="min" data-v="${m}">${m} min</button>`).join("")}</div>
   <h3>Skills you grew</h3><div class="row" id="sug">${chips()}</div><button class="btn" data-a="submit" style="margin-top:14px">Save my growth! 🚀</button></div>`;
- if(tab==="skills")h=`<div class="page"><h2>My skills</h2><div class="grid">${c.skills.slice().sort((a,b)=>b.xp-a.xp||a.name.localeCompare(b.name)).map(s=>{const sl=lvl(s.xp),pv=TH[sl-1],nx=sl>=26?pv:TH[sl];return`<button class="sk" data-a="skill" data-v="${esc(s.name)}"><span class="e">${emoji(s.name)}</span><b>${esc(s.name)}</b><small>Lv ${sl} · ${s.xp} XP</small><div class="bar" style="height:9px;margin:6px 0 0"><b style="width:${sl>=26?100:(s.xp-pv)/(nx-pv)*100}%"></b></div></button>`}).join("")}</div></div>`;
+ if(tab==="skills")h=`<div class="page"><h2>My skills</h2><p class="sub" style="margin:0 4px 12px">Tap a skill for ideas, videos and local lessons.</p><div class="grid">${c.skills.slice().sort((a,b)=>b.xp-a.xp||a.name.localeCompare(b.name)).map(s=>{const sl=lvl(s.xp),pv=TH[sl-1],nx=sl>=26?pv:TH[sl];return`<button class="sk" data-a="skill" data-v="${esc(s.name)}"><span class="e">${emoji(s.name)}</span><b>${esc(s.name)}</b><small>Lv ${sl} · ${s.xp} XP</small><div class="bar" style="height:9px;margin:6px 0 0"><b style="width:${sl>=26?100:(s.xp-pv)/(nx-pv)*100}%"></b></div></button>`}).join("")}</div></div>`;
+ if(tab==="local"){const L=LOCAL.filter(x=>lf==="all"||(lf==="free")===!!x.free).sort((a,b)=>(b.tier!=="listed")-(a.tier!=="listed"));
+  h=`<div class="page"><h2>Near me</h2><p class="sub" style="margin:0 4px 8px">Free places to grow and lessons with posted prices.</p><div class="row">${[["all","All"],["free","🆓 Free"],["paid","🎓 Lessons"]].map(f=>`<button class="chip ${lf===f[0]?"on":""}" data-a="lf" data-v="${f[0]}">${f[1]}</button>`).join("")}</div>${L.map(localCard).join("")}
+  <p class="sub" style="margin:14px 4px">Some places pay to be listed here. Always ask a grown-up before you visit or tap a link.</p>
+  
+  
+  </div>`}
  if(tab==="me")h=`<div class="page"><h2>Me</h2><div class="row">${db.children.map(x=>`<button class="chip ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${PETS[x.kind]} ${esc(x.name)}</button>`).join("")}<button class="chip" data-a="addkid">＋ Add</button></div>
   <h3>Pick my character</h3><div class="row">${Object.entries(PETS).map(([k,e])=>`<button class="pick ${c.kind===k?"on":""}" data-a="kind" data-v="${k}">${e}</button>`).join("")}</div>
   <h3>Badges</h3>${BADGES.map(b=>{const on=b[3](c);return`<div class="badge ${on?"":"off"}"><span class="e">${b[0]}</span><div><b>${b[1]}</b><br><small class="sub">${b[2]}</small></div></div>`}).join("")}
   <details><summary>👪 Grown-ups</summary><p class="sub">Rename this profile</p><input id="nm" value="${esc(c.name)}" maxlength="20"><div class="row"><button class="btn s" data-a="rename">Save name</button><button class="btn s" data-a="export">Export backup</button><button class="btn s" data-a="import">Import backup</button></div>
   <p class="sub">Daily XP limit: ${DAILY_CAP}. Delete a mistaken activity to reverse its XP.</p>${c.activities.slice().reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>${new Date(a.date).toLocaleDateString()} · +${a.xp} XP</small><div><button class="btn r" data-a="del" data-v="${a.id}">Delete</button></div></div>`).join("")||'<p class="sub">No activities yet.</p>'}
+  <h3 style="margin:18px 0 8px;font-size:16px">🏪 For local businesses</h3><p class="sub">Sponsor skills and reach local families.</p>${TIERS.map(t=>`<div class="act"><b>${t[0]} · ${t[1]}</b><br><small>${t[2]}</small></div>`).join("")}<div class="act" style="background:#d6fbef"><b>Example revenue</b><br><small>12 Listed + 8 Featured + 3 Spotlight = $1,350 / month. Illustration only, not a forecast.</small></div><div class="row"><button class="btn s" data-a="report" data-v="${esc("Sample Batting Cages & Lessons")}">📊 Sample report</button><button class="btn s" data-a="link" data-u="mailto:${esc(AD_EMAIL)}?subject=${encodeURIComponent("Advertise on Real Life Growth")}">Get listed</button></div>
   <div class="row"><button class="btn r" data-a="reset">Reset progress</button>${db.children.length>1?'<button class="btn r" data-a="delkid">Delete profile</button>':""}</div></details></div>`;
  return h}
 function render(){document.getElementById("app").innerHTML=view();
- document.getElementById("nav").innerHTML=[["home","🏠","Home"],["skills","🌟","Skills"],["log","＋","Log","plus"],["me","🙂","Me"]].map(n=>`<button class="${n[3]||""} ${tab===n[0]?"on":""}" data-a="tab" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("").replace(/(plus.*?)(Log)/,"$1Log");
+ document.getElementById("nav").innerHTML=[["home","🏠","Home"],["skills","🌟","Skills"],["log","＋","Log","plus"],["local","📍","Near me"],["me","🙂","Me"]].map(n=>`<button class="${n[3]||""} ${tab===n[0]?"on":""}" data-a="tab" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
  const t=document.getElementById("txt");if(t)t.addEventListener("input",()=>{draft.t=t.value;match(t.value).forEach(n=>{if(!dis.has(n))picked.add(n)});document.getElementById("sug").innerHTML=chips()})}
-function go(t){tab=t;render();scrollTo(0,0)}
+function go(t){tab=t;if(t==="local")seen(LOCAL);render();scrollTo(0,0)}
 function sync(){const t=document.getElementById("txt");if(t)draft.t=t.value}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,c=kid();sync();
  if(a==="tab")go(v);
  else if(a==="close")closeOv(),render();
+ else if(a==="link"){if(confirm("Ask a grown-up first! This opens another website or app. Continue?")){if(b.dataset.n)track(b.dataset.n,"tap");window.open(b.dataset.u,"_blank","noopener")}}
+ else if(a==="report")ov(reportView(v))
+ else if(a==="lf"){lf=v;render()}
  else if(a==="min"){draft.m=+v;render()}
  else if(a==="pick"){if(picked.has(v)){picked.delete(v);dis.add(v)}else{picked.add(v);dis.delete(v)}document.getElementById("sug").innerHTML=chips()}
  else if(a==="more"){more=!more;document.getElementById("sug").innerHTML=chips()}
  else if(a==="submit"){if(!draft.t.trim())return toast("Tell us what you did first!");match(draft.t).forEach(n=>{if(!dis.has(n))picked.add(n)});if(!picked.size)return toast("Pick at least one skill");commit(c,draft.t.trim(),draft.m,[...picked]);draft={t:"",m:20};picked=new Set;dis=new Set;more=false;tab="home";render()}
  else if(a==="quest"){questsToday(c);if(c.qd.ids.includes(+v))return;c.qd.ids.push(+v);commit(c,QUESTS[v][0],10,[QUESTS[v][1]],10);render()}
- else if(a==="skill"){ov(`<div class="box"><div class="big">${emoji(v)}</div><h2>${esc(v)}</h2><p class="sub">Ways to grow this skill:</p>${ideas(v).map(i=>`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(v)}"><span class="g">${esc(i)}</span></button>`).join("")}<button class="btn s" data-a="close">Close</button></div>`)}
+ else if(a==="skill"){seen([...SPONSORS,...LOCAL].filter(x=>x.skill===v));ov(skillView(v))}
  else if(a==="idea"){draft.t=v;picked=new Set([b.dataset.s]);dis=new Set;closeOv();go("log")}
  else if(a==="who"){aid=v;save();render()}
  else if(a==="kind"){c.kind=v;save();render()}
