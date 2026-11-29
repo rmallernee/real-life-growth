@@ -267,19 +267,23 @@ const CONCEPTS=[
 ["nature","outside|garden|hike|hiking|camp|camping|nature|woods|bird|birds|fishing|trail|park\\b",{"Nature & Outdoors":.9,Fitness:.25}],
 ["building","build|built|building|construct|invent|woodwork|fort\\b",{"Building & Making":.8,"Problem Solving":.45}],
 ["history","history|ancient|timeline|museum|president|explorer",{History:.8,Reading:.2}],
+["making things","(made|make|making|created?|creating|designed?|crafted?) (?!my bed|the bed|dinner|lunch|breakfast|an? (new )?friends?|new friends?|friends|a goal|a new|a point|a play|a pass|a decision|a wish|a basket|a shot|a touchdown|a mistake|it |sure|up )|handmade|homemade|decorat|turkey|pumpkin|snowman|ornament|gingerbread|slime|bracelet|poster|diorama|costume|\\bmask\\b|handprint|greeting card|valentine|scrapbook|sewing|sewed|knit|weav|beads?\\b|playdough|play-?doh|paper plate|pipe cleaner|glue|glitter|scissors|cut out",{Art:.9,"Critical Thinking":.5,"Problem Solving":.5,Discipline:.5,Focus:.35,"Building & Making":.6},"cook|bake|baked|roast|oven|dinner|ate\\b|eat\\b|recipe|stuffing|sandwich"],
+["new things","learned (how )?to|learning to|first time|tried something new|figured out how|taught myself|new trick",{Discipline:.4,"Problem Solving":.35,Focus:.25}],
+["friends","played with (my )?(friends?|neighbors?|cousins?|brother|sister)|made (a )?(new )?friends?|invited|sleepover|play ?date|included",{Kindness:.55,Communication:.55,Teamwork:.35}],
+["money","lemonade|allowance|savings?|saved (my )?money|budget|piggy bank|bought|sold|selling|earn(ed)? money|store\\b|price",{Math:.7,Responsibility:.7,Leadership:.3}],
 ["sportsmanship","good sport|sportsmanship|congratulat|shook hands|fair play|high five",{Sportsmanship:1,Kindness:.4,Teamwork:.4}]
-].map(([l,r,w])=>({l,re:new RegExp("\\b("+r+")","i"),w}));
+].map(([l,r,w,n])=>({l,re:new RegExp("\\b("+r+")","i"),w,not:n?new RegExp(n,"i"):null}));
 const EFFORT=new RegExp("\\b(practic|drill|train|worked hard|working hard|hard work|kept trying|keep trying|tried again|give up|gave up|every day|each day|daily|again and again|over and over|repeat|stuck with|keep going|kept going|pushed myself|perfect|improv(e|ed|ing|ement)|get better|got better)","i");
 const TRANSFER={
 Baseball:{Football:.35,Basketball:.3,Golf:.35,Coordination:.55,Fitness:.3,Focus:.3},
-Basketball:{Football:.3,Baseball:.3,Running:.35,Coordination:.55,Fitness:.45,Teamwork:.3},
-Football:{Baseball:.3,Basketball:.3,Running:.4,Strength:.4,Fitness:.5,Teamwork:.4,Coordination:.4},
+Basketball:{Football:.3,Baseball:.3,Running:.2,Coordination:.55,Fitness:.45,Teamwork:.3},
+Football:{Baseball:.3,Basketball:.3,Running:.2,Strength:.22,Fitness:.5,Teamwork:.4,Coordination:.4},
 Golf:{Baseball:.3,Focus:.55,Discipline:.35,Coordination:.45},
 Running:{Fitness:.9,Football:.3,Basketball:.3,Baseball:.2,Discipline:.35},
 Strength:{Fitness:.6,Football:.35,Baseball:.2,Basketball:.2},
 Fitness:{Strength:.2,Running:.2},
 Coordination:{Baseball:.2,Basketball:.2,Football:.2},
-Soccer:{Running:.45,Fitness:.6,Coordination:.55,Teamwork:.45,Basketball:.25,Football:.25},
+Soccer:{Running:.25,Fitness:.6,Coordination:.55,Teamwork:.45,Basketball:.25,Football:.25},
 Swimming:{Fitness:.7,Strength:.4,Coordination:.45,Discipline:.3},
 Tennis:{Coordination:.6,Fitness:.5,Baseball:.35,Golf:.25,Focus:.35},
 Dance:{Coordination:.6,Fitness:.5,Music:.4,Acting:.2,Discipline:.3},
@@ -309,13 +313,17 @@ Technology:{"Problem Solving":.5,"Critical Thinking":.35},
 "Nature & Outdoors":{Fitness:.2,Science:.35},
 "Building & Making":{"Problem Solving":.5,Coordination:.25,Art:.2}};
 const noisy=(a,b)=>1-(1-a)*(1-b);
+const PHYS=["Baseball","Basketball","Football","Golf","Running","Strength","Fitness","Coordination","Soccer","Swimming","Tennis","Dance","Gymnastics","Martial Arts","Cycling"];
+const PASSIVE=/\b(read|reading|book|books|watch(ed|ing)?|videos?|tv|movie|stor(y|ies)|learn(ed|ing)? about|wrote|writing|essay|poems?|studied|study|trivia|quiz|documentary|listened|talked about|drew|drawing|painted)\b/i;
+const ACTIVE=/\b(play(ed|ing)?|practic\w*|ran|run|running|threw|throw\w*|caught|catch\w*|kick\w*|shoot\w*|shot|swim|swam|lift\w*|workout|work(ed)? out|trained|training|dribbl\w*|batting|swing|swung|jump\w*|sprint\w*|jog\w*|hit|scrimmage|drill\w*|laps?|tackl\w*|stretch\w*|exercis\w*|danced?|biked?|rode)\b/i;
 function analyze(text,minutes){
  const t=(text||"").toLowerCase(),S={},W={},clues=[];
  if(t.trim().length<3)return{list:[],clues:[]};
  const add=(n,w,why)=>{S[n]=noisy(S[n]||0,w);if(!W[n]||w>W[n].w)W[n]={w,why}};
- CONCEPTS.forEach(c=>{if(c.re.test(t)){clues.push(c.l);Object.entries(c.w).forEach(([n,w])=>add(n,w,c.l))}});
+ CONCEPTS.forEach(c=>{if(c.re.test(t)&&!(c.not&&c.not.test(t))){clues.push(c.l);Object.entries(c.w).forEach(([n,w])=>add(n,w,c.l))}});
  const cu=(typeof kid==="function"&&kid().custom)||{};Object.keys(cu).forEach(n=>{if(t.includes(n.toLowerCase())){clues.push(n);add(n,1,n)}});
  if(!clues.length)return{list:[],clues:[]};
+ if(PASSIVE.test(t)&&!ACTIVE.test(t))PHYS.forEach(n=>{if(S[n]){S[n]*=.15;if(W[n])W[n].w*=.15}});
  if(EFFORT.test(t)){clues.push("worked hard");add("Discipline",.75,"worked hard")}
  const direct=Object.assign({},S);
  Object.entries(direct).forEach(([n,sc])=>{const tr=TRANSFER[n];if(tr&&sc>=.6)Object.entries(tr).forEach(([m,w])=>add(m,sc*w,"from "+n))});
@@ -484,7 +492,7 @@ BADGES.push(
 ["📝","Storyteller","Write a long activity story",c=>c.activities.some(a=>a.text.length>=80)],
 ["✨","Skill spark","Reach level 3 in any skill",c=>c.skills.some(s=>lvl(s.xp)>=3)],
 bySk("🐛","Bookworm","Reading"),bySk("✏️","Wordsmith","Writing"),bySk("🧮","Mathlete","Math"),bySk("🔬","Scientist","Science"),bySk("🤔","Deep thinker","Critical Thinking"),bySk("🧩","Puzzle master","Problem Solving"),bySk("🎭","Drama star","Acting"),bySk("🎨","Artist","Art"),bySk("🎹","Pianist","Piano"),bySk("🎵","Musician","Music"),bySk("👨‍🍳","Little chef","Cooking"),bySk("🙏","Faith builder","God Relationship"),bySk("👨‍👩‍👧","Family first","Family Relationship"),bySk("✅","Dependable","Responsibility"),bySk("💪","Iron will","Discipline"),bySk("💛","Kind heart","Kindness"),bySk("🧭","Born leader","Leadership"),bySk("🤝","Team player","Teamwork"),bySk("💬","Great communicator","Communication"),bySk("🔍","Laser focus","Focus"),bySk("⚾","Slugger","Baseball"),bySk("🏀","Hoops hero","Basketball"),bySk("🏈","Gridiron","Football"),bySk("⛳","Golfer","Golf"),bySk("👟","Runner","Running"),bySk("🏋️","Strong","Strength"),bySk("🏃","Athlete","Fitness"),bySk("🤸","Agile","Coordination"),
-["🎆","Super combo","Grow 5 skills in one activity",c=>c.activities.some(a=>(a.skills||[]).length>=5)],["🧠","Cross trainer","Grow 3 different sports",c=>["Baseball","Basketball","Football","Golf","Running"].filter(n=>skXP(c,n)>0).length>=3],["🎁","Reward earned","Reach a reward goal",c=>(c.rewards||[]).some(r=>r.done||c.xp-r.start>=r.cost)]
+["🎆","Super combo","Grow 5 skills in one activity",c=>c.activities.some(a=>(a.skills||[]).length>=5)],["🧠","Cross trainer","Grow 3 different sports",c=>["Baseball","Basketball","Football","Golf","Running"].filter(n=>skXP(c,n)>0).length>=3],["🎁","Bonus Quest Done","Finish a parent bonus quest",c=>(c.rewards||[]).some(r=>r.done||c.xp-r.start>=r.cost)]
 );
 const MED=[[50,"🥉","Bronze"],[150,"🥈","Silver"],[400,"🥇","Gold"]];
 BASE.forEach(n=>{[1,2].forEach(i=>{const m=MED[i];BADGES.push([SK[n][0],n+(i===1?" Pro":" Master"),"Earn "+m[0]+" XP in "+n,c=>skXP(c,n)>=m[0],"skill",m[1],n])})});
@@ -536,7 +544,7 @@ const ov=h=>document.getElementById("ov").innerHTML=h?`<div class="ov">${h}</div
 let pend=null;
 function askC(msg,fn,yes){pend=fn;ov(`<div class="box"><div style="font-size:54px">🤔</div><h2 style="font-size:21px">${esc(msg)}</h2><div class="row" style="justify-content:center"><button class="btn" style="width:auto" data-a="cy">${yes||"Yes"}</button><button class="btn s" data-a="close">Cancel</button></div></div>`)}
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
-function questsToday(c){const d=Math.floor(Date.now()/864e5),N=QUESTS.length;if(c.qd.d!==day(Date.now()))c.qd={d:day(Date.now()),ids:[]};const out=[];for(let k=0;k<N&&out.length<3;k++){const id=(d*3+k)%N;if(!c.qd.ids.includes(id))out.push(id)}for(let k=0;k<N&&out.length<3;k++){const id=(d*3+k)%N;if(!out.includes(id))out.push(id)}return out}
+function questsToday(c){const d=Math.floor(Date.now()/864e5),N=QUESTS.length;if(c.qd.d!==day(Date.now()))c.qd={d:day(Date.now()),ids:[]};const out=[];for(let k=0;k<N&&out.length<3;k++){const id=(d*3+(c.qd.off||0)+k)%N;if(!c.qd.ids.includes(id))out.push(id)}for(let k=0;k<N&&out.length<3;k++){const id=(d*3+(c.qd.off||0)+k)%N;if(!out.includes(id))out.push(id)}return out}
 let an={list:[],clues:[]};
 function chipNames(){const c=kid();an=analyze(draft.t,draft.m);
  const auto=an.list.map(x=>x.n).filter(n=>!dis.has(n)),sel=new Set([...auto,...picked]);
@@ -593,7 +601,7 @@ const startPool=c=>{const L=[...STARTERS,...STG];(c.skills||[]).forEach(k=>STT.f
 let stTxt=null,stK=null;
 const STARTERS=["What was your favorite thing you did this week? What made it fun?","What was something hard that you kept trying anyway?","Who did you help or encourage this week?","What do you want to get better at next week?","What did you learn that surprised you?"];
 const rwXP=r=>+(r.xp||r.cost)||0;
-function rewardCard(c){return(c.rewards||[]).filter(r=>!r.done).map(r=>`<button class="quest bonus" data-a="bonus" data-v="${r.id}"><span class="e">🎁</span><span class="g">${esc(r.name)}<small>Bonus from a grown-up · +${rwXP(r)} XP</small></span></button>`).join("")}
+function rewardCard(c){return(c.rewards||[]).filter(r=>!r.done).map(r=>`<button class="quest bonus" data-a="bonus" data-v="${r.id}"><span class="e">🎁</span><span class="g">${esc(r.name)}<small>Parent bonus quest · +${rwXP(r)} XP</small></span></button>`).join("")}
 function grownView(c){
  const l=lvl(c.xp),since=Date.now()-7*864e5,acts=c.activities.filter(a=>+new Date(a.date)>=since),xpw=acts.reduce((t,a)=>t+(+a.xp||0),0),dys=new Set(acts.map(a=>day(a.date))).size;
  const wk={};acts.forEach(a=>Object.entries(a.skillAwards||{}).forEach(([n,v])=>wk[n]=(wk[n]||0)+v));
@@ -613,14 +621,14 @@ function grownView(c){
  ${top.length?`<div class="card"><b>Top skills this week</b>${top.map(([n,v])=>bar(emoji(n)+" "+esc(n),v/mx*100,v)).join("")}</div>`:'<div class="card"><small class="sub">Nothing logged in the last 7 days yet. Log something together to get started!</small></div>'}
  ${sec("⚖️","#ffe9d1","Growth balance")}
  <div class="card">${sum?`<div class="stack">${tot.map(([t,v],i)=>`<b style="width:${v/sum*100}%;background:${COL[i]}"></b>`).join("")}</div>`:""}${tot.map(([t,v],i)=>`<div class="leg"><i style="background:${COL[i]}"></i><span>${t}</span><b>${sum?Math.round(v/sum*100):0}%</b></div>`).join("")}<small class="sub">Share of all-time XP. Balanced kids try a bit of everything.</small></div>
- ${sec("🌱","#dcf7ea","Skills to nurture")}
- <p class="sub" style="margin:0 4px 8px">The least-grown skills, each with an easy idea to try together. Tap to log it.</p>${low.map(([n])=>{const L=ideasAll(n),i=L[di%L.length];return`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(n)}"><span class="e">${emoji(n)}</span><span class="g">${esc(i)}<small>${esc(n)}</small></span></button>`}).join("")}
  ${sec("💬","#efe3ff","Talk about it")}
  <div class="card"><b>Conversation starter</b><p style="margin:6px 0;font-size:17px;font-weight:700">${esc(st)}</p><button class="btn s" data-a="shuf">🎲 Another one</button><small class="sub" style="display:block;margin-top:6px">${pool.length} starters and counting!</small>${tk?`<small class="sub">Or ask about ${emoji(tk)} ${esc(tk)}: "What is one thing you would teach a friend about it?"</small>`:""}</div>
- ${sec("🎁","#ffe3ea","Rewards")}
- <div class="card"><small class="sub">Add a reward or bonus quest. It shows up on the Home page in Today's quests, worth the XP you pick. When your child finishes it, they earn the bonus XP.</small>
+ ${sec("🌱","#dcf7ea","Skills to nurture")}
+ <p class="sub" style="margin:0 4px 8px">The least-grown skills, each with an easy idea to try together. Tap to log it.</p>${low.map(([n])=>{const L=ideasAll(n),i=L[di%L.length];return`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(n)}"><span class="e">${emoji(n)}</span><span class="g">${esc(i)}<small>${esc(n)}</small></span></button>`}).join("")}
+  ${sec("🎁","#ffe3ea","Parent bonus quests")}
+ <div class="card"><small class="sub">Add a parent bonus quest. It shows up on the Home page in Today's quests, worth the XP you pick. When your child finishes it, they earn the bonus XP.</small>
  ${(c.rewards||[]).map(r=>`<div class="act" style="margin-top:8px;background:${r.done?"#eafff6":"#fff8e1"}"><b>🎁 ${esc(r.name)}</b> <small>· +${rwXP(r)} XP</small><br><small>${r.done?"✅ Completed":"⏳ Showing on Home in Today's quests"}</small><div class="row"><button class="btn r" data-a="delrw" data-v="${r.id}">Remove</button></div></div>`).join("")}
- <input id="rw" placeholder="Reward or bonus quest (clean room, movie night...)" value="${esc(rwName)}" maxlength="40" style="margin-top:10px"><div class="row">${[10,25,50,100,200].map(x=>`<button class="chip ${rwCost===x?"on":""}" data-a="rwcost" data-v="${x}">+${x} XP</button>`).join("")}</div><button class="btn s" data-a="addrw">＋ Add reward to Home</button></div>
+ <input id="rw" placeholder="Parent bonus quest (clean my room, read 20 minutes...)" value="${esc(rwName)}" maxlength="40" style="margin-top:10px"><div class="row">${[10,25,50,100,200].map(x=>`<button class="chip ${rwCost===x?"on":""}" data-a="rwcost" data-v="${x}">+${x} XP</button>`).join("")}</div><button class="btn s" data-a="addrw">＋ Add bonus quest to Home</button></div>
  ${sec("🗂️","#e3e9ff","Activity history")}
  <details class="card"><summary>${c.activities.length} activities logged. Tap to see them.</summary>${c.activities.slice().reverse().slice(0,40).map(a=>`<div class="act" style="background:#f6f7ff;margin-top:8px"><b>${esc(a.text)}</b><br><small>${new Date(a.date).toLocaleDateString()} · +${a.xp} XP · ${(a.skills||[]).map(esc).join(", ")}</small><div><button class="btn r" data-a="del" data-v="${a.id}">Delete</button></div></div>`).join("")||'<p class="sub">No activities yet.</p>'}<small class="sub">Delete an activity that looks wrong to undo its XP.</small></details>
  ${sec("⚙️","#e8e8f0","Settings")}
@@ -632,7 +640,7 @@ function view(){const c=kid(),l=lvl(c.xp),p=pet(c);let h="";
   const sp=SPONSORS.length?SPONSORS[Math.floor(Date.now()/864e5)%SPONSORS.length]:null;
   h=`<div class="top"><h1>🌱 Real Life Growth</h1><div class="chips"><span class="pill">🔥 ${streak(c)} day streak</span><span class="pill">⭐ ${c.xp} XP</span></div>${db.children.length>1?`<div class="sw">${db.children.map(x=>`<button class="swb ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${avatar(x.kind,30)}<span>${esc(x.name)}</span></button>`).join("")}</div>`:""}</div>
   <div class="hero">${petHTML(c,l)}<h2>${esc(c.name)}</h2><p class="sub">Level ${l} · ${ttl(c,l)}</p><p class="sub" style="color:var(--grape);margin-top:4px">${stage(l)}${esc((PERS[c.kind]||PERS.boy)[0])} says: “${esc((PERS[c.kind]||PERS.boy)[1])}”</p><div class="bar"><b style="width:${pct}%"></b></div><p class="sub">${l>=26?"Max level!":(nx-c.xp)+" XP to level "+(l+1)+" · adds "+nextAdd(l)}</p></div>
-  <h3>Today's quests</h3>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}${rewardCard(c)}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h3 style="margin:0">Today's quests</h3><button class="btn s" data-a="shufq">🎲 New quests</button></div>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}${rewardCard(c)}
   <h3>Recent growth</h3>${c.activities.slice(-3).reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>+${a.xp} XP · ${a.skills.map(esc).join(", ")}</small></div>`).join("")||'<p class="sub" style="padding:0 4px">Nothing yet. Tap the red + to log your first activity!</p>'}
   ${sp?`<h3>Near you</h3>${sponCard(sp)}`:""}`}
  if(tab==="ideas")h=ideasView();
@@ -673,13 +681,14 @@ document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.
  else if(a==="chars")ov(charSheet())
  else if(a==="seeideas"){closeOv();ik=v;go("ideas")}
  else if(a==="resetk"){const k=db.children.find(x=>x.id===v);if(!k)return;askC("Reset all progress for "+k.name+"?",()=>{Object.assign(k,{xp:0,activities:[],qd:{},rewards:[]});k.skills.forEach(s=>s.xp=0);save();render();toast(k.name+" was reset")},"Reset")}
+ else if(a==="shufq"){questsToday(c);const old=c.qd.off||0;let o;do{o=Math.floor(Math.random()*QUESTS.length)}while(QUESTS.length>6&&Math.abs(o-old)<3);c.qd.off=o;save();render();toast("Fresh quests! 🎲")}
  else if(a==="addsheet")ov(addSheet())
  else if(a==="addsk"){if(!c.skills.some(x=>x.name===v)){c.skills.push({name:v,xp:0});if(!c.added.includes(v))c.added.push(v)}save();render();ov(tipsHTML(v,true))}
  else if(a==="shuf"){const pl=startPool(c);let t;do{t=pl[Math.floor(Math.random()*pl.length)]}while(pl.length>1&&t===stTxt);stTxt=t;stK=c.id;render()}
  else if(a==="nearall"){nk=v;tab="local";render();scrollTo(0,0)}
  else if(a==="rad"){rad=+v;render()}
  else if(a==="rwcost"){rwCost=+v;render()}
- else if(a==="addrw"){const n=rwName.trim();if(!n)return toast("Name the reward first");c.rewards.push({id:uid(),name:n,xp:rwCost,done:false});rwName="";save();go("home");toast("Added to "+c.name+"'s quests: +"+rwCost+" XP")}
+ else if(a==="addrw"){const n=rwName.trim();if(!n)return toast("Name the bonus quest first");c.rewards.push({id:uid(),name:n,xp:rwCost,done:false});rwName="";save();go("home");toast("Added to "+c.name+"'s quests: +"+rwCost+" XP")}
  else if(a==="bonus"){const r=c.rewards.find(x=>x.id===v);if(!r||r.done)return;askC("Did you finish: "+r.name+"? Earn +"+rwXP(r)+" bonus XP!",()=>{const r2=c.rewards.find(x=>x.id===v);if(!r2||r2.done)return;const before=BADGES.filter(b=>b[3](c)).map(b=>b[1]),l0=lvl(c.xp),xp=rwXP(r2);r2.done=true;c.xp+=xp;c.activities.push({id:uid(),text:"Bonus: "+r2.name,minutes:0,xp,skills:[],skillAwards:{},date:new Date().toISOString()});save();const l1=lvl(c.xp),nb=BADGES.filter(b=>b[3](c)&&!before.includes(b[1]));render();celebrate(c,xp,[],l1>l0?l1:0,nb);setTimeout(()=>{const pe=document.querySelector(".hero .pet");if(pe)pe.classList.add("cheer")},60)},"Yes, I did it! 🎁")}
  else if(a==="delrw"){c.rewards=c.rewards.filter(x=>x.id!==v);save();render()}
  else if(a==="skill"){ik=v;seen([...SPONSORS,...LOCAL].filter(x=>x.skill===v));go("ideas")}
