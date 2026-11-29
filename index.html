@@ -61,6 +61,18 @@ textarea:focus,input:focus{border-color:var(--grape)}textarea{min-height:100px;r
 .badge{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;margin-bottom:8px}.badge.off{opacity:.45;filter:grayscale(1)}.badge .e{font-size:32px}
 details{background:#fff;border-radius:20px;padding:14px;margin-top:16px}summary{font-weight:900;cursor:pointer}
 .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;z-index:40;font-weight:800;max-width:90%;text-align:center}
+.cel{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);width:min(92vw,440px);background:#fff;border-radius:24px;padding:12px 16px;box-shadow:0 6px 0 #d3d8ff,0 14px 30px #2a1a7a44;z-index:50;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .35s;border:3px solid var(--sun);cursor:pointer}
+.cel.in{transform:translate(-50%,0)}.cel.out{opacity:0;transform:translate(-50%,-40%)}
+.cel .xp{font-size:24px;font-weight:900;color:var(--grape)}
+.cel .gs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cel .gs span{background:#ece8ff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:800}
+.lvlup{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:45;opacity:0}
+.lvlup.in{animation:lvl 3.6s ease forwards}
+@keyframes lvl{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.06)}18%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+.lvlup .lc{background:#fffffff2;border-radius:32px;padding:20px 28px 16px;text-align:center;box-shadow:0 10px 0 #d3d8ff,0 20px 50px #2a1a7a55;border:4px solid var(--sun);max-width:88vw;margin-top:80px}
+.lvlup .badge{text-align:left;margin:8px 0 0}
+.pet.cheer{animation:cheer .9s ease 2}@keyframes cheer{30%{transform:translateY(-22px) scale(1.12) rotate(-6deg)}60%{transform:translateY(0) scale(.96) rotate(5deg)}}
+.flt{position:fixed;left:50%;top:46%;transform:translateX(-50%);font-size:36px;font-weight:900;color:var(--grape);text-shadow:0 3px 0 #fff,0 0 12px #fff;z-index:46;pointer-events:none;animation:flt 1.5s ease-out forwards}
+@keyframes flt{to{transform:translate(-50%,-100px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="app"></div><div id="nav" class="nav"></div><div id="ov"></div>
@@ -143,13 +155,154 @@ A("Gymnastics",[["Flip Zone Gym","Tumbling and beam, all levels","$20 / class"],
 A("Martial Arts",[["Taekwondo Tigers","Kicks, focus and respect, ages 5-12","$75 / month"],["Judo Juniors","Falls, throws and fair play","$65 / month"],["Self-Defense Workshop","Free community safety class for kids","Free"]]);
 A("Cycling",[["Bike Skills Camp","Learn to ride and stay safe","$40 / session"],["Community Bike Rodeo","Free bike safety checks and games","Free"],["Trail Riders Club","Family-friendly weekend rides","$10 / ride"]]);
 })();
+
+(function(){const A=(sk,rows)=>rows.forEach(r=>{const f=r[2]==="Free";LOCAL.push({skill:sk,free:f||undefined,price:f?undefined:r[2],tier:r[3]||"listed",name:"Sample "+r[0],blurb:r[1],url:"https://example.com",demo:true})});
+A("Baseball",[["Diamond Dreams Training","Hitting and fielding clinics, ages 7-14","$32 / clinic"],["Rec Dept Tee Ball","Spring tee ball for ages 4-6","$40 / season"],["Backstop Indoor Training","Winter batting practice by the hour","$20 / hour"]]);
+A("Basketball",[["Net Gains Training","Skills training with a former high school coach","$35 / session","featured"],["Church League Hoops","Friendly league, all skill levels","$30 / season"],["School Gym Open Shoot","Free open shoot on Tuesday evenings","Free"]]);
+A("Football",[["Gridiron Skills Academy","QB, receiver and footwork training","$38 / session"],["Rec Dept Flag Football","Fall league, ages 5-12","$55 / season"],["Neighborhood Touch Football","Free pickup games on Sundays","Free"]]);
+A("Golf",[["Birdie Junior Camp","Summer golf camp, clubs provided","$150 / week"],["Par 3 Family Course","Kids play free with an adult","$8 / adult"],["City Course Junior Program","Weekly group lessons, ages 7-14","$20 / lesson"]]);
+A("Running",[["Fleet Kids Run Club","Run club and shoe fitting","$15 / month"],["Greenway Trail","Free paved trail with distance markers","Free"],["Turkey Trot Kids Fun Run","Annual 1-mile family run","$10 / child"]]);
+A("Strength",[["Iron Kids Fitness","Safe strength training, ages 9-14","$24 / class"],["Calisthenics Park","Free outdoor pull-up bars and rings","Free"],["Youth Athlete Performance","Speed, strength and mobility","$40 / session"]]);
+A("Reading",[["Storytime at the Bookshop","Free Saturday storytime","Free"],["Summer Reading Challenge","Library program with prizes","Free"],["Read Aloud Cafe","Kids read to therapy dogs","$5 / visit"]]);
+A("Writing",[["Poetry Club","Write and share poems, ages 8-13","$12 / class"],["Newspaper Kids Club","Write for a kids newsletter","$15 / month"],["Free Writing Workshop","Library workshop, first Thursday","Free"]]);
+A("Math",[["Math Circle Jr.","Fun puzzles and games, ages 8-12","$18 / class"],["Lemonade Stand Business Camp","Practice money math selling lemonade","$45 / day"],["Free Family Math Night","School math game night","Free"]]);
+A("Science",[["Planetarium Kids Shows","Weekend star shows","$7 / child"],["Nature Lab Camp","Bugs, rocks and ponds","$30 / day"],["Free Observatory Night","Telescope night, first Friday","Free"]]);
+A("Critical Thinking",[["Mystery Mansion Club","Solve kid detective cases","$16 / class"],["Philosophy for Kids","Big questions discussion, ages 8-12","$14 / class"],["Free Library Chess & Checkers","Weekly open games","Free"]]);
+A("Problem Solving",[["Escape Room Kids Edition","Family-friendly puzzle rooms","$18 / child"],["Engineering Station","Build and test bridges and ramps","$22 / class"],["Free Community Maker Day","Fix-it and build-it day","Free"]]);
+A("Art",[["Watercolor Wonders","Painting for beginners, ages 6-12","$18 / class"],["Free Art Wall Day","Chalk and mural day at the park","Free"],["Sculpt & Create Studio","Clay, wire and paper sculptures","$22 / class"]]);
+A("Music",[["Rock Band Kids","Form a band and learn songs together","$28 / class"],["Free Concert in the Park","Weekly summer music for families","Free"],["Ukulele Fun Club","Simple chords and songs","$14 / class"]]);
+A("Cooking",[["Junior Chef Academy","Knife skills and real recipes","$28 / class"],["Free Community Kitchen Night","Family cooking, ages 6+","Free"],["Cookie Decorating Workshop","Decorate and take home","$14 / child"]]);
+A("God Relationship",[["Youth Group Night","Games, worship and talks, ages 11-17","Free"],["Kids Bible Story Hour","Weekly stories and crafts","Free"],["Worship Kids Choir","Sing on Sundays, ages 5-12","Free"]]);
+A("Responsibility",[["Junior Pet Sitters Class","Safe pet care basics","$18 / class"],["Kids Entrepreneur Club","Run a small business project","$22 / class"],["Community Garden Helpers","Water plants and pick up tools","Free"]]);
+A("Discipline",[["Karate Foundations","Beginner classes built on discipline","$70 / month"],["Kids Boot Camp Fitness","Fun, structured workouts","$18 / class"],["Free Morning Walk Club","Early weekend walks","Free"]]);
+A("Kindness",[["Cards for Kindness","Make cards for hospitals","Free"],["Pet Shelter Reading Buddies","Read to shelter animals","Free"],["Little Free Pantry Helpers","Stock a community pantry","Free"]]);
+A("Leadership",[["Student Council Camp","Leadership skills, ages 10-14","$85 / week"],["Scout Troop Open House","Meet troop leaders","Free"],["Public Speaking Club","Confidence and leading a group","$18 / class"]]);
+A("Teamwork",[["Team Games Playground","Cooperative games and obstacle teams","$12 / child"],["Robotics Team Open House","Join a local team","Free"],["Youth Orchestra Open Rehearsal","Watch and join in","Free"]]);
+A("Communication",[["Improv Kids","Fun games for speaking and listening","$18 / class"],["Story Slam for Kids","Share a story on stage","Free"],["Speech & Debate Starter","Learn to speak clearly","$20 / class"]]);
+A("Focus",[["Mindful Mornings Kids","Breathing and calm practice","$10 / class"],["Free Library Puzzle Table","1000-piece puzzle open to all","Free"],["Origami Club","Folding for focus","$8 / class"]]);
+A("Fitness",[["Kids Boot Camp","Fun fitness games, ages 6-12","$12 / class"],["Free Trail Walk Group","Weekly family walks","Free"],["Family Fitness Night","Gym night for parents and kids","$8 / family"]]);
+A("Coordination",[["Circus Arts Playhouse","Juggling and stilts","$20 / class"],["Free Hopscotch & Jump Rope Day","Playground games","Free"],["Skate Park Lessons","Beginner skating lessons","$25 / lesson"]]);
+A("Acting",[["Kids Theater Workshop","Learn acting, ages 7-14","$28 / class","featured"],["Community Playhouse Kids Show","Audition for a kids play","$35 / session"],["Improv Jr.","Silly improv games","$18 / class"],["Library Puppet Shows","Free Saturday shows and workshops","Free"],["Drama Camp","Summer stage camp","$140 / week"],["School Play Auditions","Open to all students","Free"]]);
+A("Family Relationship",[["Family Game Cafe","Board games for the whole family","$8 / family"],["Movie Night in the Park","Free summer screenings","Free"],["Parent & Me Cooking Class","Cook together","$24 / class"],["Family Bike Day","Slow rides for all ages","Free"],["Community Picnic Pavilion","Free picnic tables to reserve","Free"],["Family Bowling Special","Kids bowl free on Sundays","$9 / adult"]]);
+A("Piano",[["Keys & Melody Studio","Piano lessons for ages 5-14","$32 / lesson","featured"],["Community Music School","Group piano class","$18 / class"],["Free Public Piano Hour","Piano in the library lobby","Free"],["Suzuki Piano Kids","Parent-involved method","$34 / lesson"],["Piano Recital Club","Practice playing for others","$10 / class"],["Free Beginner Piano Workshop","Learn your first song","Free"]]);
+const RM={"Art & Creativity":"Art","Helping Others":"Kindness","Speed":"Running","Balance":"Coordination","Sports Strategy":"Critical Thinking"};
+LOCAL.forEach(x=>{if(RM[x.skill])x.skill=RM[x.skill]});
+})();
 const TIERS=[["Listed","$25/mo","Your name, posted prices and link in the Near me list, plus a monthly report"],["Featured","$75/mo","Top of the list, plus shown on your skill's page"],["Spotlight","$150/mo","Everything in Featured, plus the Home screen"]];
 /* ====================================== */
 
-const SK={"Reading":["📖","read|book|story|chapter|library"],"Writing":["✏️","writ|essay|journal|poem|letter"],"Math":["🔢","math|fraction|multipl|divid|equation|calculat|count"],"Science":["🔬","science|experiment|planet|weather|research"],"History":["🏛️","histor|ancient|timeline"],"Art & Creativity":["🎨","draw|paint|art\\b|craft|colou?r|sketch"],"Music":["🎵","music|song|sing|piano|guitar|drum|choir"],"Sportsmanship":["🤝","sportsmanship|good sport|congratulat"],"Teamwork":["👥","team|together|group"],"Leadership":["🧭","lead|captain|organiz"],"Communication":["💬","talk|conversation|discuss|presentation|speech"],"Problem Solving":["🧩","puzzle|solve|figure out|fix"],"Critical Thinking":["🤔","think|logic|debate|compare"],"Focus":["🎯","focus|concentrat|study|homework"],"Discipline":["💪","routine|every day|stuck with|kept going"],"Responsibility":["✅","chore|responsib|pack|clean|tidy|laundry"],"Kindness":["💛","kind|nice to|share|compliment|encourag"],"Helping Others":["🙌","help|volunteer|serve"],"God Relationship":["🙏","god|jesus|bible|pray|church|worship|faith|devotion|scripture|sunday school"],"Cooking":["🍳","cook|bake|recipe|meal|dinner|sandwich|smoothie"],"Building & Making":["🧱","build|built|lego|invent|construct"],"Technology":["💻","comput|code|coding|robot|tablet|program"],"Nature & Outdoors":["🌳","outside|garden|hike|camp|nature|woods|park|animal|bird"],"Fitness":["🏃","workout|exercise|stretch|fitness|push-?ups"],"Strength":["🏋️","strength|lift|weights"],"Speed":["⚡","sprint|race|fast"],"Coordination":["🤸","coordinat"],"Balance":["⚖️","balance"],"Sports Strategy":["♟️","strateg|chess|game plan"],
-"Baseball":["⚾","baseball|softball|batting|pitch|catcher|home run"],"Basketball":["🏀","basketball|hoops|dribbl|layup|free throw"],"Football":["🏈","football|touchdown|quarterback|tackle"],"Soccer":["⚽","soccer|goalie"],"Golf":["⛳","golf|putt"],"Tennis":["🎾","tennis|forehand|backhand"],"Swimming":["🏊","swim|swam"],"Running":["👟","run\\b|running|jog|ran\\b"],"Dance":["💃","danc|ballet"],"Gymnastics":["🤸","gymnastic|cartwheel|handstand"],"Martial Arts":["🥋","karate|judo|taekwondo|martial"],"Cycling":["🚴","bike|cycling|bicycle"]};
+const SK={"Baseball":["⚾"],"Basketball":["🏀"],"Football":["🏈"],"Golf":["⛳"],"Running":["👟"],"Strength":["🏋️"],"Fitness":["🏃"],"Coordination":["🤸"],"Reading":["📖"],"Writing":["✏️"],"Math":["🔢"],"Science":["🔬"],"Critical Thinking":["🤔"],"Problem Solving":["🧩"],"Acting":["🎭"],"Art":["🎨"],"Piano":["🎹"],"Music":["🎵"],"Cooking":["🍳"],"God Relationship":["🙏"],"Family Relationship":["👨‍👩‍👧"],"Responsibility":["✅"],"Discipline":["💪"],"Kindness":["💛"],"Leadership":["🧭"],"Teamwork":["👥"],"Communication":["💬"],"Focus":["🎯"],
+"Soccer":["⚽"],"Swimming":["🏊"],"Tennis":["🎾"],"Dance":["💃"],"Gymnastics":["🤸"],"Martial Arts":["🥋"],"Cycling":["🚴"],"Technology":["💻"],"Nature & Outdoors":["🌳"],"Building & Making":["🧱"],"History":["🏛️"],"Sportsmanship":["🤝"]};
 const BASE=Object.keys(SK).slice(0,28);
-const SPORTS=["Baseball","Basketball","Football","Soccer","Golf","Tennis","Swimming","Running","Dance","Gymnastics","Martial Arts","Cycling"];
+const EXTRA=Object.keys(SK).slice(28);
+let rwName="",rwCost=100,rad=10;
+const CATS=[["⚽ Sports",["Baseball","Basketball","Football","Golf","Running","Strength","Fitness","Coordination"]],["🧠 Mind",["Reading","Writing","Math","Science","Critical Thinking","Problem Solving","Focus"]],["🎨 Creative",["Acting","Art","Piano","Music","Cooking"]],["💛 Heart",["God Relationship","Family Relationship","Responsibility","Discipline","Kindness","Leadership","Teamwork","Communication"]]];
+
+/* ===== SKILL BRAIN: reads what a kid wrote and figures out every skill it grows =====
+   1) CONCEPTS: words -> skills (weight 0 to 1). Throwing grows Baseball AND Football AND Coordination...
+   2) EFFORT words (practiced, kept trying...) grow Discipline.
+   3) TRANSFER: strong skills spill over into related skills (Baseball helps Football, Golf, Coordination...). */
+const CONCEPTS=[
+["throwing","(?<!free )throw|threw|toss|pitch",{Baseball:.9,Football:.8,Basketball:.4,Coordination:.7,Strength:.3}],
+["catching","catch|caught|mitt|glove",{Baseball:.85,Football:.8,Basketball:.4,Coordination:.8}],
+["hitting","batting|bat\\b|hit the ball|home run|batting cage|tee\\b",{Baseball:1,Golf:.3,Coordination:.7,Strength:.35}],
+["swinging","swing|swung",{Baseball:.6,Golf:.6,Coordination:.6,Strength:.25}],
+["baseball","baseball|softball|t-?ball|infield|outfield|ground ball|fly ball|bunt|inning|pop fly|shortstop",{Baseball:1,Coordination:.4}],
+["basketball","basketball|hoop|dribbl|layup|lay-up|free throw|rebound|three.?pointer|dunk|jump shot",{Basketball:1,Coordination:.6}],
+["football","football|quarterback|touchdown|tackle|receiver|pass route|punt|end zone|snap\\b",{Football:1,Coordination:.35}],
+["golf","golf|putt|chip shot|chipping|driving range|fairway|caddie|mini golf",{Golf:1,Focus:.5,Coordination:.4}],
+["running","run\\b|running|ran\\b|jog|sprint|race\\b|raced|laps?\\b|mile|track\\b|5k",{Running:1,Fitness:.7}],
+["strength training","lift|weights|push-?ups?|pull-?ups?|squats?|plank|sit-?ups?|dumbbell|strength|muscles?|burpees?",{Strength:1,Fitness:.6}],
+["exercise","workout|exercis|stretch|jumping jacks|cardio|fitness|gym\\b|obstacle course|play(ed)? tag",{Fitness:1,Coordination:.3}],
+["coordination","jump rope|jumping rope|hopscotch|cartwheel|balance|juggl|handstand|hula hoop",{Coordination:1,Fitness:.4}],
+["soccer","soccer|goalie|penalty kick|corner kick",{Soccer:1}],
+["swimming","swim|swam|pool\\b|diving",{Swimming:1}],
+["tennis","tennis|racket|racquet|forehand|backhand",{Tennis:1}],
+["dancing","danc|ballet|hip hop",{Dance:1}],
+["gymnastics","gymnastic|tumbling|trampoline|somersault|forward roll",{Gymnastics:1}],
+["martial arts","karate|judo|taekwondo|martial|dojo|sparring",{"Martial Arts":1}],
+["biking","bike|biked|biking|cycling|bicycle|scooter|skateboard",{Cycling:.9,Fitness:.5,Coordination:.5}],
+["reading","read\\b|reading|book|books|chapter|library|novel|comic|audiobook",{Reading:1,Focus:.3}],
+["writing","writ|wrote|essay|journal|poem|letter\\b|diary|sentences?|paragraph|spelling|thank-?you note",{Writing:1}],
+["stories","stor(y|ies)",{Reading:.55,Writing:.35}],
+["math","math|adding|addition|subtract|multipl|divid|fraction|equation|numbers?\\b|count(ed|ing)?\\b|times tables|decimal|algebra|geometry|coins|money|measur",{Math:1}],
+["science","science|experiment|volcano|planets?|magnet|chemistry|biology|microscope|weather|insects?|rocks?\\b|space\\b|telescope",{Science:1,"Critical Thinking":.4}],
+["puzzles","puzzle|riddle|maze|figure(d)? (it )?out|solve|solving|solved|lego|brain teaser|sudoku|rubik|escape room|fix(ed)?\\b",{"Problem Solving":1}],
+["thinking","chess|logic|debate|why\\b|compare|compared|strategy|plan(ned)? ahead|analy[sz]|predict|think(ing)? (about|hard)|decid",{"Critical Thinking":.95,"Problem Solving":.4}],
+["acting","act\\b|acted|acting|drama|skit|perform|theat|stage\\b|musical|pretend|improvis|improv\\b|monologue|rehears|puppet",{Acting:1,Communication:.5,Art:.2}],
+["art","draw|drew|painting|painted|paint\\b|colou?r(ed|ing)?\\b|sketch|craft|clay|sculpt|collage|doodl|art\\b|origami",{Art:1,Focus:.25}],
+["faith","pray|bible|church|worship|god\\b|jesus|devotion|scripture|sunday school|verse\\b|faith",{"God Relationship":1}],
+["family","mom\\b|mommy|mother|dad\\b|daddy|father|grandma|grandpa|grandmother|grandfather|brother|sister|family|cousins?|aunt|uncle|parents?|siblings?|nana|papa",{"Family Relationship":.85}],
+["chores","chores?|clean(ed|ing)?\\b|tidy|tidied|dishes|laundry|trash|garbage|vacuum|sweep|swept|made my bed|make my bed|fed the|feed the|packed my|put away|my room|responsib",{Responsibility:1,"Family Relationship":.3}],
+["homework","homework|study|studied|studying",{Focus:.8,Responsibility:.6,Discipline:.4}],
+["cooking","cook|bake|baked|baking|recipe|made (dinner|lunch|breakfast|pancakes|cookies|a meal)|smoothie|sandwich|cookies|cupcakes|pancakes|kitchen|helped (make|cook)",{Cooking:1,Math:.25}],
+["kindness","kind\\b|kindness|nice to|shared|share\\b|compliment|encourag|thank|helped|help\\b|volunteer|donat|cheered|gift",{Kindness:1}],
+["piano","piano|keyboard|scales\\b|chords|sheet music",{Piano:1,Music:.8,Focus:.45}],
+["music","music|song|sing\\b|sang|singing|guitar|drum|violin|choir|band\\b|ukulele|trumpet|flute|instrument|recital|melody",{Music:1}],
+["leading","lead\\b|led\\b|leader|captain|organi[sz]|in charge|taught|teach|mentor",{Leadership:1,Communication:.5}],
+["teamwork","team|teammates?|together|group|partner|squad|scrimmage",{Teamwork:.9}],
+["talking","talk|conversation|discuss|presentation|presented|speech|explain|show and tell|phone call|interview",{Communication:.9}],
+["focusing","focus|concentrat|quiet time|paid attention|no distractions",{Focus:1,Discipline:.35}],
+["technology","tablet|computer|cod(e|ing)\\b|scratch\\b|robot|programm",{Technology:.9,"Problem Solving":.5}],
+["nature","outside|garden|hike|hiking|camp|camping|nature|woods|bird|birds|fishing|trail|park\\b",{"Nature & Outdoors":.9,Fitness:.25}],
+["building","build|built|building|construct|invent|woodwork|fort\\b",{"Building & Making":.8,"Problem Solving":.45}],
+["history","history|ancient|timeline|museum|president|explorer",{History:.8,Reading:.2}],
+["sportsmanship","good sport|sportsmanship|congratulat|shook hands|fair play|high five",{Sportsmanship:1,Kindness:.4,Teamwork:.4}]
+].map(([l,r,w])=>({l,re:new RegExp("\\b("+r+")","i"),w}));
+const EFFORT=new RegExp("\\b(practic|drill|train|worked hard|working hard|hard work|kept trying|keep trying|tried again|give up|gave up|every day|each day|daily|again and again|over and over|repeat|stuck with|keep going|kept going|pushed myself|perfect|improv(e|ed|ing|ement)|get better|got better)","i");
+const TRANSFER={
+Baseball:{Football:.35,Basketball:.3,Golf:.35,Coordination:.55,Fitness:.3,Focus:.3},
+Basketball:{Football:.3,Baseball:.3,Running:.35,Coordination:.55,Fitness:.45,Teamwork:.3},
+Football:{Baseball:.3,Basketball:.3,Running:.4,Strength:.4,Fitness:.5,Teamwork:.4,Coordination:.4},
+Golf:{Baseball:.3,Focus:.55,Discipline:.35,Coordination:.45},
+Running:{Fitness:.9,Football:.3,Basketball:.3,Baseball:.2,Discipline:.35},
+Strength:{Fitness:.6,Football:.35,Baseball:.2,Basketball:.2},
+Fitness:{Strength:.2,Running:.2},
+Coordination:{Baseball:.2,Basketball:.2,Football:.2},
+Soccer:{Running:.45,Fitness:.6,Coordination:.55,Teamwork:.45,Basketball:.25,Football:.25},
+Swimming:{Fitness:.7,Strength:.4,Coordination:.45,Discipline:.3},
+Tennis:{Coordination:.6,Fitness:.5,Baseball:.35,Golf:.25,Focus:.35},
+Dance:{Coordination:.6,Fitness:.5,Music:.4,Acting:.2,Discipline:.3},
+Gymnastics:{Coordination:.7,Strength:.55,Fitness:.5,Discipline:.45},
+"Martial Arts":{Discipline:.6,Coordination:.5,Strength:.4,Fitness:.4,Focus:.4},
+Cycling:{Fitness:.6,Strength:.3,Coordination:.3,Running:.2},
+Piano:{Music:.8,Focus:.5,Discipline:.4,Coordination:.35},
+Music:{Focus:.25},
+Reading:{Writing:.3,Focus:.4,"Critical Thinking":.2,Communication:.2},
+Writing:{Reading:.3,Communication:.4,Art:.2,"Critical Thinking":.2},
+Math:{"Problem Solving":.5,"Critical Thinking":.4,Focus:.4},
+Science:{"Critical Thinking":.5,"Problem Solving":.4,Math:.2},
+"Critical Thinking":{"Problem Solving":.5},
+"Problem Solving":{"Critical Thinking":.5},
+Acting:{Communication:.6,Art:.3,Reading:.2},
+Art:{Focus:.35,Coordination:.2,"Problem Solving":.15},
+Cooking:{Math:.3,Responsibility:.35,"Family Relationship":.3,"Problem Solving":.15},
+Leadership:{Communication:.5,Responsibility:.35,Teamwork:.35,Kindness:.2},
+Teamwork:{Communication:.4,Leadership:.2,Kindness:.2},
+Kindness:{"Family Relationship":.2,Leadership:.15},
+Responsibility:{Discipline:.4,"Family Relationship":.25},
+Discipline:{Focus:.3},
+"God Relationship":{Discipline:.2,Kindness:.25,Focus:.2},
+"Family Relationship":{Kindness:.3,Communication:.35},
+Communication:{Leadership:.2},
+Technology:{"Problem Solving":.5,"Critical Thinking":.35},
+"Nature & Outdoors":{Fitness:.2,Science:.35},
+"Building & Making":{"Problem Solving":.5,Coordination:.25,Art:.2}};
+const noisy=(a,b)=>1-(1-a)*(1-b);
+function analyze(text,minutes){
+ const t=(text||"").toLowerCase(),S={},W={},clues=[];
+ if(t.trim().length<3)return{list:[],clues:[]};
+ const add=(n,w,why)=>{S[n]=noisy(S[n]||0,w);if(!W[n]||w>W[n].w)W[n]={w,why}};
+ CONCEPTS.forEach(c=>{if(c.re.test(t)){clues.push(c.l);Object.entries(c.w).forEach(([n,w])=>add(n,w,c.l))}});
+ if(!clues.length)return{list:[],clues:[]};
+ if(EFFORT.test(t)){clues.push("worked hard");add("Discipline",.75,"worked hard")}
+ const direct=Object.assign({},S);
+ Object.entries(direct).forEach(([n,sc])=>{const tr=TRANSFER[n];if(tr&&sc>=.6)Object.entries(tr).forEach(([m,w])=>add(m,sc*w,"from "+n))});
+ const mins=+minutes||0;
+ if(mins>=30){add("Discipline",.4,"long practice");clues.push("long time")}
+ if(mins>=45)add("Focus",.3,"long practice");
+ const list=Object.keys(S).filter(n=>S[n]>=.3).sort((a,b)=>S[b]-S[a]).slice(0,8).map(n=>({n,s:+Math.min(1,S[n]).toFixed(2),why:W[n].why}));
+ return{list,clues:[...new Set(clues)]}}
 const PETS={boy:"🧒",girl:"👧",lion:"🦁",tiger:"🐯",wolf:"🐺",bear:"🐻",dragon:"🐲",unicorn:"🦄",fox:"🦊",bunny:"🐰",robot:"🤖",panda:"🐼",dino:"🦖",cat:"🐱",dog:"🐶",penguin:"🐧",owl:"🦉",monkey:"🐵",shark:"🦈",frog:"🐸",octopus:"🐙",ninja:"🥷",astronaut:"🧑‍🚀",wizard:"🧙",mermaid:"🧜",fairy:"🧚",alien:"👽"};
 // [fun name, catchphrase]
 const PERS={boy:["Explorer","Let's go on an adventure!"],girl:["Explorer","Let's go on an adventure!"],lion:["Roary","Brave hearts grow big!"],tiger:["Stripes","Pounce on the day!"],wolf:["Howler","Team up and howl!"],bear:["Bubba","Big hugs, big goals!"],dragon:["Ember","Fire up your skills!"],unicorn:["Sparkle","Believe and sparkle!"],fox:["Rusty","Be clever, be kind!"],bunny:["Hopscotch","Hop, hop, hooray!"],robot:["Bolt","Beep boop, you can do it!"],panda:["Bamboo","Slow and steady wins!"],dino:["Rex","Stomp out the boring stuff!"],cat:["Whiskers","Curious cats learn the most!"],dog:["Biscuit","Let's play and learn!"],penguin:["Waddles","Keep cool and keep going!"],owl:["Hoot","Wise kids ask questions!"],monkey:["Bananas","Swing into something new!"],shark:["Chomp","Dive in and try it!"],frog:["Hopper","Leap into a new skill!"],octopus:["Inky","Eight arms, eight skills!"],ninja:["Shadow","Practice in secret, shine in public!"],astronaut:["Cosmo","Reach for the stars!"],wizard:["Merlo","Learning is real magic!"],mermaid:["Coral","Make waves today!"],fairy:["Twinkle","A little kindness goes far!"],alien:["Zorp","Earth skills are out of this world!"]};
@@ -170,7 +323,7 @@ function petHTML(c,l,sz){const k=PETS[c.kind]?c.kind:"boy",e=l===1?"🥚":l===2?
 function evoStrip(c,l){const k=PETS[c.kind]?c.kind:"boy";return`<div class="evo">${Array.from({length:26},(_,i)=>{const n=i+1,e=n===1?"🥚":n===2?"🐣":PETS[k];return`<div class="${n>l?"off":n===l?"now":""}"><span>${TOP[i]||""}${e}${SIDE[i]||""}</span><b>Lv ${n}</b></div>`}).join("")}</div>`}
 const TITLES=["Tiny Egg","Little Hatchling","Growing Explorer","Brave Adventurer","Skill Builder","Trailblazer","Confident Explorer","Creative Adventurer","Courageous Learner","Rising Champion","Young Trailblazer","Focused Achiever","Skilled Adventurer","Resilient Hero","Rising Star","Hero in Training","Brave Hero","Super Skill Builder","Champion in Training","Legend in the Making","SUPERHERO","Superhero Mentor","Elite Champion","Master Adventurer","Legendary Hero","Champion Hero"];
 const TH=Array.from({length:26},(_,i)=>i?Math.round(40*Math.pow(i,1.42)):0);
-const QUESTS=[["Read for 10 minutes","Reading"],["Help with a chore","Responsibility"],["Do something kind for someone","Kindness"],["Draw something you see","Art & Creativity"],["Play outside for 15 minutes","Nature & Outdoors"],["Help make a meal","Cooking"],["Practice a sport","Fitness"],["Build something","Building & Making"],["Write 3 sentences","Writing"],["Solve a puzzle","Problem Solving"],["Say a prayer of thanks","God Relationship"],["Count coins or measure something","Math"]];
+const QUESTS=[["Read for 10 minutes","Reading"],["Help with a chore","Responsibility"],["Do something kind for someone","Kindness"],["Draw something you see","Art"],["Play catch for 10 minutes","Baseball"],["Help make a meal","Cooking"],["Shoot 10 free throws","Basketball"],["Practice piano for 10 minutes","Piano"],["Write 3 sentences","Writing"],["Solve a puzzle","Problem Solving"],["Say a prayer of thanks","God Relationship"],["Tell your family you love them","Family Relationship"],["Act out a favorite story","Acting"],["Jog for 10 minutes","Running"],["Do 10 push-ups","Strength"],["Practice 20 putts","Golf"],["Throw a football with a friend","Football"],["Sing or play a song","Music"]];
 const IDEAS={"Reading":["Read for 10 minutes","Read aloud to someone","Learn 3 facts about a topic","Pick a new book at the library","Act out your favorite scene"],"Writing":["Write 3 sentences about your day","Write a thank-you note","Start a story with 'One day...'","Write a silly poem","Keep a 5-line journal"],"Math":["Count coins","Measure a recipe","Solve 5 mental math problems","Find shapes around the house","Play a math card game"],"Science":["Mix baking soda and vinegar","Watch the weather and predict tomorrow","Grow a bean in a cup","Sort rocks or leaves","Ask 'why?' and look up the answer"],"Art & Creativity":["Draw something you see","Make a collage from magazines","Paint with a sponge","Build a cardboard creation","Draw a comic of 4 panels"],"Music":["Learn a new song","Clap a rhythm and repeat it","Make an instrument from household items","Sing with a family member","Practice an instrument for 10 minutes"],"Kindness":["Give a compliment","Make a card","Invite someone to play","Share a toy or snack","Help someone without being asked"],"Responsibility":["Make your bed","Pack your own bag","Feed a pet","Fold laundry","Clean up your toys"],"Cooking":["Make a sandwich","Crack eggs into a bowl","Help with dinner","Make a fruit smoothie","Set the table"],"Baseball":["Play catch for 10 minutes","Hit off a tee","Field 10 ground balls","Practice your throwing stance","Watch a game and name 3 plays"],"Basketball":["Dribble with each hand for 5 minutes","Shoot 20 free throws","Practice layups","Dribble around cones","Play a game of HORSE"],"Soccer":["Juggle the ball","Dribble around cones","Practice passing against a wall","Shoot 10 penalty kicks","Play a small game with a friend"],"Football":["Play catch","Practice a throwing motion","Run a pass route","Learn the positions","Practice a stance and start"],"Golf":["Putt into a cup","Practice your grip","Chip into a bucket","Learn golf etiquette","Play 3 holes of mini golf"],"Tennis":["Bounce a ball on your racket","Hit against a wall","Practice your serve toss","Practice forehand swings","Rally with a friend"],"Swimming":["Practice floating","Kick with a board","Blow bubbles and hold your breath","Learn a new stroke","Swim one full lap"],"Running":["Run for 5 minutes without stopping","Race a friend","Time yourself and beat it","Jog around the block","Try interval sprints"],"Dance":["Learn a new move","Make up a 30-second routine","Dance to your favorite song","Teach someone a move","Practice stretching"],"Gymnastics":["Practice a cartwheel","Hold a balance pose","Try a forward roll","Practice a handstand against a wall","Stretch for 5 minutes"],"Fitness":["Do 10 jumping jacks","Stretch for 5 minutes","Do a family workout","Try a fun obstacle course","Play tag"],"God Relationship":["Read a short Bible passage","Pray for someone","Learn a worship song","Say thank you in prayer","Share what you learned"],"Nature & Outdoors":["Go on a nature walk","Plant a seed","Identify 3 birds or trees","Collect leaves","Build a fort outside"]};
 const GEN=n=>{const k=n.toLowerCase();return["Try a beginner "+k+" activity","Practice "+k+" for 10 minutes","Learn 3 new tips about "+k,"Teach someone what you learned about "+k,"Set a small "+k+" goal and finish it","Do some "+k+" with a friend or family member"]};
 const ideas=n=>[...(IDEAS[n]||[]),...GEN(n)].slice(0,6);
@@ -204,10 +357,50 @@ const LIB={
 'Coordination':['Juggle a scarf','Bounce a ball with each hand','Throw and catch a ball','Hop on one foot','Skip across the yard','Do jumping jacks in rhythm','Pat your head and rub your belly','Play catch with two balls','Kick a ball at a target','Jump rope','Play hopscotch','Toss a bean bag into a bucket','Do a clapping game','Dribble a ball around cones','Walk heel to toe','Dance a new move'],
 'Balance':['Stand on one foot for 30 seconds','Walk on a line or curb','Do a tree pose','Walk heel to toe','Stand on one foot with eyes closed','Balance a book on your head','Walk across a log','Do a flamingo stand','Hop on one foot','Try a balance board','Do a warrior pose','Stand on your tiptoes for 10 seconds','Balance a bean bag on your shoulder','Do a cartwheel on a line','Do a slow-motion walk','Stand on a cushion on one foot']
 };
+
+LIB["Art"]=LIB["Art & Creativity"];
+Object.assign(LIB,{
+"Baseball":["Play catch for 10 minutes","Hit off a tee 20 times","Field 10 ground balls","Practice your throwing grip","Throw at a target","Practice pop flies with a parent","Work on your batting stance in a mirror","Play wiffle ball in the yard","Watch a game and name 3 plays","Learn the positions on the field","Keep score at a game","Practice base running","Play catch with a sibling","Do arm circles to warm up","Practice a pitching motion without a ball","Practice bunting","Learn the baseball rules","Make a lineup for your favorite team","Practice calling I got it on pop-ups","Learn how to care for your glove","Take 10 swings keeping your eyes on the ball","Practice sliding on soft grass","Play pickle with friends","Watch a pro and copy their stance"],
+"Basketball":["Dribble with each hand for 5 minutes","Shoot 20 free throws","Practice layups on both sides","Dribble through cones","Play a game of HORSE","Practice chest passes against a wall","Practice bounce passes","Do figure-8 dribbles","Shoot from 5 spots","Practice jump stops","Work on defensive slides","Play 21 with a friend","Dribble with your eyes up","Do one-handed form shooting","Practice rebounding off the wall","Watch a game and count assists","Learn the court lines","Practice pivoting","See how many free throws you can make in a row","Practice a spin move","Play with your non-dominant hand","Cheer for a teammate","Stretch before shooting","Make up your own shooting game"],
+"Football":["Play catch with a football","Practice your throwing grip","Run a pass route","Practice a stance and quick start","Learn the positions","Play flag football","Practice catching with soft hands","Run drills through cones","Learn how a first down works","Practice a handoff with a friend","Do footwork ladder drills","Throw at a tire or hoop target","Practice kicking a football","Learn the field markings","Watch a game and spot formations","Do backpedal drills","Practice protecting the ball when you run","Build a playbook with 3 plays","Do sprints and sprint back","Work on quick feet","Practice a quarterback drop-back","Learn the referee signals","Play touch football with family","Cheer on your team"],
+"Golf":["Putt into a cup 20 times","Practice your grip","Chip into a bucket","Practice your stance and balance","Play 3 holes of mini golf","Learn golf etiquette","Swing a plastic club on the lawn","Putt from 3 different distances","Keep score honestly","Learn the names of the clubs","Practice a smooth tempo swing","Hit balls at a driving range with a parent","Walk a golf course","Learn to read the green","Fill out a scorecard","Make a routine before each shot","Watch a pro tournament and notice patience","Keep your head still while swinging","Play golf with family","Repair a divot","Have a putting contest with a parent","Learn the out-of-bounds rule","Build a mini golf course in the yard","Stretch before swinging"],
+"Running":["Run for 5 minutes without stopping","Race a friend","Beat your own time","Jog around the block","Do 5 short sprints","Run a mile","Play tag","Do hill sprints","Run in a park","Try intervals: fast then slow","Warm up with high knees","Set a goal for a fun run","Run with a parent","Count steps for a lap","Keep a running log","Practice good arm swings","Stretch after running","Run to the mailbox and back","Sign up for a kids fun run","Learn to breathe while running","Try a new running route","Do a relay with family","Run up stairs","Cool down with a walk"],
+"Acting":["Act out a favorite story","Make up a character voice","Put on a puppet show","Practice facial expressions in a mirror","Perform a skit for your family","Read a story with different voices","Play charades","Memorize a short monologue","Act out your day without talking","Improvise a scene with a friend","Dress up as a character","Practice acting surprised, sad and excited","Join a school play or drama club","Pretend to be an animal","Tell a story using your whole body","Learn stage directions","Make props from household items","Say a tongue twister three times fast","Play the freeze improv game","Act out a Bible story","Perform a commercial for a made-up product","Watch a play and notice the emotions","Practice bowing and taking applause","Write a short script"],
+"Family Relationship":["Eat dinner together without screens","Tell a family member 3 things you love about them","Play a board game together","Ask a grandparent about their childhood","Write a card for someone in your family","Give a hug at bedtime","Cook a meal together","Go on a family walk","Look at old family photos","Teach a sibling something","Plan a family game night","Say sorry when you made a mistake","Help a parent without being asked","Call or video chat a relative","Read together before bed","Start a family tradition","Draw a family portrait","Share the best and hardest part of your day","Team up on a family chore","Make a gift for a family member","Ask a parent about their job","Play outside together","Learn a family recipe","Watch a family movie and talk about it","Thank a parent for something specific"],
+"Piano":["Practice piano for 10 minutes","Learn the names of the white keys","Play a C major scale","Practice hands separately","Learn a new song","Clap the rhythm first","Practice slowly with a metronome","Learn to read one new note","Play a song for your family","Use the correct finger numbers","Warm up with five-finger patterns","Practice a hard measure 5 times","Write note names under the music","Learn the pattern of the black keys","Play a song from memory","Listen to a famous piano piece","Sit tall with curved fingers","Compose a 4-note melody","Play along with a recording","Practice playing soft and loud","Learn a simple chord","Record yourself and listen back","Teach someone the keys","Pick a daily practice time"],
+"Soccer":["Juggle the ball","Dribble through cones","Pass against a wall 30 times","Shoot 10 penalty kicks","Practice with both feet","Play a small game with friends","Learn the positions","Practice throw-ins","Practice goalkeeping dives on grass","Play keep-away","Do figure-8 dribbles","Watch a match and notice formations"],
+"Swimming":["Practice floating","Kick with a board","Blow bubbles","Learn a new stroke","Swim one full lap","Practice treading water","Dive for rings with supervision","Breathe every 3 strokes","Learn water safety rules","Play Marco Polo","Push off the wall in a streamline","Take a swim lesson"],
+"Tennis":["Bounce a ball on your racket","Hit against a wall","Practice your serve toss","Practice forehand swings","Rally with a friend","Practice your footwork","Learn how scoring works","Watch a match","Practice your backhand","Play mini tennis with soft balls","Try a volley","Pick up balls while jogging"],
+"Dance":["Learn a new move","Make a 30-second routine","Dance to your favorite song","Teach someone a move","Stretch for 5 minutes","Play freeze dance","Learn a family dance","Practice spins","Try a new style","Mirror a friend's moves","Learn a line dance","Make a dance with your sibling"],
+"Gymnastics":["Practice a cartwheel","Hold a balance pose","Try a forward roll","Practice a handstand against a wall","Stretch for 5 minutes","Practice a bridge","Hold a plank","Practice split stretches","Walk a line like a balance beam","Do frog jumps","Practice a straight jump","Do a tuck jump"],
+"Martial Arts":["Practice a stance","Learn a bow","Practice a kick safely","Balance on one leg","Practice a form","Practice blocks","Practice focus breathing","Learn dojo etiquette","Stretch","Practice punches into a pad","Say a respect pledge","Teach a move to a sibling"],
+"Cycling":["Ride in a straight line","Learn hand signals","Check tire pressure with a parent","Ride for 15 minutes with a helmet","Practice braking","Ride a new trail","Practice slow riding","Learn bike safety rules","Wash your bike","Ride with family","Ride a figure-eight","Plan a bike route"]});
+const MORE={
+"Reading":["Read a book outside","Read a cereal box and tell what it says","Pick a book by its cover","Read a chapter before bed","Make a reading chart","Read a joke book to your family"],
+"Writing":["Write a recipe for your favorite snack","Write a postcard to a friend","Write a review of a movie or book","Write instructions for a game","Write a note in a bottle story","Write a top-5 list and explain it"],
+"Math":["Plan a pretend vacation budget","Sort coins by value","Make a number scavenger hunt","Double a recipe","Play dominoes and add the dots","Make a bar graph of your family's favorite foods"],
+"Science":["Watch a seed grow in a bag","Build a rain gauge","Make ice cream in a bag","Test how far different balls roll","Make a sundial","Watch ants and write what you see"],
+"Critical Thinking":["Play Guess Who","List 10 ways to use a paperclip","Tell a story from the villain's side","Find the mistake in a drawing","Play Would You Rather and explain why","Predict who wins a game, then check"],
+"Problem Solving":["Build a tower that survives a gentle shake","Make a marble track from tubes","Plan the fastest way to clean your room","Solve a pattern puzzle","Rescue a toy from a cup using only paper","Play an escape room style game at home"],
+"Art":["Paint with only 3 colors","Make a self portrait","Create art using only shapes","Draw your favorite animal from memory","Make a mosaic from paper bits","Draw a map of an imaginary world"],
+"Music":["Learn the words to a new song","Make a rhythm with spoons","Sing a lullaby to someone","Write a jingle for your family","Move to fast and slow music","Listen to an orchestra and name instruments"],
+"Cooking":["Make scrambled eggs with help","Make trail mix","Decorate a homemade pizza","Make a fruit salad","Pack your own lunch","Learn to measure with cups and spoons"],
+"God Relationship":["Write a thank-you note to God","Memorize a favorite verse","Sing a worship song with family","Look for God in nature and talk about it","Pray with a family member","Draw what you are thankful for"],
+"Responsibility":["Make a morning checklist","Keep your room clean for a week","Water the plants every day","Pick out tomorrow's clothes","Return a library book on time","Plan your own homework schedule"],
+"Discipline":["Do something hard before play","Practice a skill at the same time every day","Say no to a distraction for 15 minutes","Finish a hard puzzle","Set a 1-week goal","Make a habit tracker"],
+"Kindness":["Write a thank-you to a teacher","Draw a card for a neighbor","Hold the door for 3 people","Share your favorite snack","Pick up trash you did not drop","Say something kind to someone who is sad"],
+"Leadership":["Lead a family game","Organize a neighborhood clean-up","Teach a new game to friends","Plan a pretend business","Help a new kid feel welcome","Make a plan and ask for ideas"],
+"Teamwork":["Play a cooperative board game","Build a tall structure together","Make a team handshake","Cook a meal and split the jobs","Do a relay race","Keep a balloon in the air as a group"],
+"Communication":["Interview a family member","Practice a 1-minute speech","Tell a joke","Leave a voice message for grandparents","Describe a picture so someone can draw it","Practice saying I feel... when you have a big feeling"],
+"Focus":["Stack cups into a pyramid slowly","Do 10 minutes of silent reading","Trace a maze with your finger","Play the quiet game","Do a coloring page without breaks","Play a memory card game"],
+"Strength":["Do wheelbarrow walks with a friend","Hold a squat for 20 seconds","Do tricep dips on a chair","Carry water jugs with help","Climb a ladder with supervision","Do donkey kicks"],
+"Fitness":["Dance for 10 minutes","Do a scavenger hunt walk","Do 20 high knees","Play freeze dance","Walk the dog","Bike for 15 minutes"],
+"Coordination":["Throw a ball into a laundry basket","Hop on one foot to the mailbox","Race stacking cups","Play hand clap games","Toss and catch a scarf","Walk backward carefully"]};
+Object.entries(MORE).forEach(([k,v])=>{LIB[k]=[...(LIB[k]||[]),...v]});
 const ideasAll=n=>LIB[n]||ideas(n);
 const tint=n=>`hsl(${Object.keys(SK).indexOf(n)*37%360} 85% 94%)`;
 function ideasView(){
- if(!ik)return`<div class="page"><h2>💡 Ideas</h2><p class="sub" style="margin:0 4px 12px">Tap a picture to see tons of ways to grow that skill!</p><div class="tiles">${BASE.map(n=>`<button class="tile" data-a="ik" data-v="${esc(n)}" style="background:${tint(n)}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${ideasAll(n).length} ideas</small></button>`).join("")}</div></div>`;
+ if(!ik)return`<div class="page"><h2>💡 Ideas</h2><p class="sub" style="margin:0 4px 12px">Tap a picture to see tons of ways to grow that skill!</p><div class="tiles">${BASE.map(n=>`<button class="tile" data-a="ik" data-v="${esc(n)}" style="background:${tint(n)}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${ideasAll(n).length} ideas</small></button>`).join("")}</div><h3>More activities</h3><div class="tiles">${EXTRA.map(n=>`<button class="tile" data-a="ik" data-v="${esc(n)}" style="background:${tint(n)}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${ideasAll(n).length} ideas</small></button>`).join("")}</div></div>`;
  const L=ideasAll(ik);
  return`<div class="page"><button class="btn s" data-a="ikback">← All skills</button><div style="text-align:center;margin:8px 0"><div style="font-size:72px;line-height:1.2">${emoji(ik)}</div><h2 style="margin:0">${esc(ik)}</h2><p class="sub">${L.length} ways to grow</p></div>
  <button class="btn" data-a="surprise" data-v="${esc(ik)}">🎲 Surprise me!</button>
@@ -236,13 +429,18 @@ BADGES.push(
 ["🎯","Quest crusher","Finish 10 daily quests",c=>c.activities.filter(a=>QUESTS.some(q=>q[0]===a.text)).length>=10],
 ["📝","Storyteller","Write a long activity story",c=>c.activities.some(a=>a.text.length>=80)],
 ["✨","Skill spark","Reach level 3 in any skill",c=>c.skills.some(s=>lvl(s.xp)>=3)],
-bySk("🐛","Bookworm","Reading"),bySk("✏️","Wordsmith","Writing"),bySk("🧮","Mathlete","Math"),bySk("🔬","Scientist","Science"),bySk("🎨","Artist","Art & Creativity"),bySk("🎵","Musician","Music"),bySk("🤝","Team player","Teamwork"),bySk("🧭","Born leader","Leadership"),bySk("🔍","Laser focus","Focus"),bySk("✅","Dependable","Responsibility"),bySk("💛","Kind heart","Kindness"),bySk("🙌","Super helper","Helping Others"),bySk("🙏","Faith builder","God Relationship"),bySk("👨‍🍳","Little chef","Cooking"),bySk("🧱","Master builder","Building & Making"),bySk("💻","Tech whiz","Technology"),bySk("🌳","Nature explorer","Nature & Outdoors"),bySk("🏃","Athlete","Fitness"),bySk("⚾","Slugger","Baseball"),bySk("🏀","Hoops hero","Basketball"),bySk("⚽","Goal getter","Soccer"),bySk("🏊","Splash star","Swimming"),bySk("💃","Dance star","Dance")
+bySk("🐛","Bookworm","Reading"),bySk("✏️","Wordsmith","Writing"),bySk("🧮","Mathlete","Math"),bySk("🔬","Scientist","Science"),bySk("🤔","Deep thinker","Critical Thinking"),bySk("🧩","Puzzle master","Problem Solving"),bySk("🎭","Drama star","Acting"),bySk("🎨","Artist","Art"),bySk("🎹","Pianist","Piano"),bySk("🎵","Musician","Music"),bySk("👨‍🍳","Little chef","Cooking"),bySk("🙏","Faith builder","God Relationship"),bySk("👨‍👩‍👧","Family first","Family Relationship"),bySk("✅","Dependable","Responsibility"),bySk("💪","Iron will","Discipline"),bySk("💛","Kind heart","Kindness"),bySk("🧭","Born leader","Leadership"),bySk("🤝","Team player","Teamwork"),bySk("💬","Great communicator","Communication"),bySk("🔍","Laser focus","Focus"),bySk("⚾","Slugger","Baseball"),bySk("🏀","Hoops hero","Basketball"),bySk("🏈","Gridiron","Football"),bySk("⛳","Golfer","Golf"),bySk("👟","Runner","Running"),bySk("🏋️","Strong","Strength"),bySk("🏃","Athlete","Fitness"),bySk("🤸","Agile","Coordination"),
+["🎆","Super combo","Grow 5 skills in one activity",c=>c.activities.some(a=>(a.skills||[]).length>=5)],["🧠","Cross trainer","Grow 3 different sports",c=>["Baseball","Basketball","Football","Golf","Running"].filter(n=>skXP(c,n)>0).length>=3],["🎁","Reward earned","Reach a reward goal",c=>(c.rewards||[]).some(r=>r.done||c.xp-r.start>=r.cost)]
 );
 const DAILY_CAP=150;
 const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fresh=(name,kind)=>({id:uid(),name,kind,skills:BASE.map(n=>({name:n,xp:0})),xp:0,activities:[],challenges:[],qd:{}});
-function norm(c){c.skills=c.skills||[];c.activities=c.activities||[];c.qd=c.qd||{};c.xp=+c.xp||0;c.kind=PETS[c.kind]?c.kind:"boy";c.activities.forEach(a=>a.id=a.id||uid());return c}
+const fresh=(name,kind)=>({id:uid(),name,kind,skills:BASE.map(n=>({name:n,xp:0})),xp:0,activities:[],challenges:[],qd:{},rewards:[]});
+const RENAME={"Art & Creativity":"Art","Helping Others":"Kindness","Speed":"Running","Balance":"Coordination","Sports Strategy":"Critical Thinking"};
+function norm(c){c.skills=c.skills||[];c.activities=c.activities||[];c.qd=c.qd||{};c.rewards=c.rewards||[];c.xp=+c.xp||0;c.kind=PETS[c.kind]?c.kind:"boy";
+ const m={};c.skills.forEach(s=>{const n=RENAME[s.name]||s.name;m[n]=(m[n]||0)+(+s.xp||0)});BASE.forEach(n=>{if(!(n in m))m[n]=0});
+ c.skills=Object.entries(m).filter(([n,x])=>x>0||BASE.includes(n)).map(([name,xp])=>({name,xp}));
+ c.activities.forEach(a=>{a.id=a.id||uid();a.skills=(a.skills||[]).map(n=>RENAME[n]||n);if(a.skillAwards){const o={};Object.entries(a.skillAwards).forEach(([n,v])=>{const k=RENAME[n]||n;o[k]=(o[k]||0)+v});a.skillAwards=o}});return c}
 function load(){try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&x.children&&x.children.length){x.children.forEach(norm);return x}}catch(e){}return{children:[fresh("Explorer","boy")],active:null}}
 let db=load(),tab="home",lf="all",ik=null,nk=null,draft={t:"",m:20},picked=new Set,dis=new Set,more=false;
 let aid=db.children.some(c=>c.id===db.active)?db.active:db.children[0].id;
@@ -254,40 +452,49 @@ function streak(c){const s=new Set(c.activities.map(a=>day(a.date)));let d=new D
 const todayXP=c=>c.activities.filter(a=>day(a.date)===day(Date.now())).reduce((t,a)=>t+(+a.xp||0),0);
 function pet(c){const l=lvl(c.xp);return{e:l===1?"🥚":l===2?"🐣":PETS[c.kind],a:l>=26?"🏆":l>=21?"🦸":l>=15?"🌟":l>=10?"👑":l>=5?"🧢":""}}
 const emoji=n=>(SK[n]||["⭐"])[0];
-function match(text){const t=text.toLowerCase(),out=new Set;for(const[n,v]of Object.entries(SK))if(v[1]&&new RegExp("\\b("+v[1]+")","i").test(t))out.add(n);
- const sp=SPORTS.filter(s=>out.has(s));
- if(sp.length){if(/\b(play|practic|train|drill|throw|catch|hit|kick|shoot|swim|swam|ran|run|race|danc)/.test(t)){out.add("Coordination");out.add("Fitness")}else out.add("Sports Strategy")}
- else{out.delete("Speed")}
- return[...out].slice(0,6)}
 function xpFor(m){return Math.min(60,Math.max(5,Math.round(5+Math.min(m,120)/5)))}
-function commit(c,text,minutes,names,fixed){
+function commit(c,text,minutes,items,fixed){
  const before=BADGES.filter(b=>b[3](c)).map(b=>b[1]),l0=lvl(c.xp);
- names.forEach(n=>{if(!c.skills.some(s=>s.name===n))c.skills.push({name:n,xp:0})});
- let xp=fixed||xpFor(minutes);xp=Math.min(xp,Math.max(0,DAILY_CAP-todayXP(c)));
- const aw={};if(xp>0){const each=Math.floor(xp/names.length),r=xp%names.length;names.forEach((n,i)=>{aw[n]=each+(i<r?1:0);c.skills.find(s=>s.name===n).xp+=aw[n]});c.xp+=xp}
- c.activities.push({id:uid(),text,minutes,xp,skills:names,skillAwards:aw,date:new Date().toISOString()});
+ items.forEach(i=>{if(!c.skills.some(s=>s.name===i.n))c.skills.push({name:i.n,xp:0})});
+ const full=fixed||xpFor(minutes),xp=Math.min(full,Math.max(0,DAILY_CAP-todayXP(c))),aw={};
+ if(xp>0){items.forEach(i=>{aw[i.n]=Math.max(1,Math.round(xp*Math.min(1,i.s)));c.skills.find(s=>s.name===i.n).xp+=aw[i.n]});c.xp+=xp}
+ c.activities.push({id:uid(),text,minutes,xp,skills:items.map(i=>i.n),skillAwards:aw,date:new Date().toISOString()});
  save();const l1=lvl(c.xp),nb=BADGES.filter(b=>b[3](c)&&!before.includes(b[1]));
- celebrate(c,xp,names,l1>l0?l1:0,nb)}
-function celebrate(c,xp,names,up,nb){
- const p=pet(c);
- ov(`<div class="box"><div class="big">${up?"🎉":"⭐"}</div><h2>${xp>0?"+"+xp+" XP!":"Daily limit reached"}</h2>
- <p class="sub">${xp>0?"You grew: "+names.map(n=>emoji(n)+" "+esc(n)).join(", "):"Great job today! Come back tomorrow to keep growing."}</p>
- ${up?`${petHTML(c,up,84)}<h2>Level ${up}!</h2><p class="sub">${TITLES[up-1]}</p>${unl(up)}`:""}
- ${nb.map(b=>`<div class="badge"><span class="e">${b[0]}</span><div>New badge: ${b[1]}</div></div>`).join("")}
- <button class="btn" data-a="close" style="margin-top:14px">Awesome!</button></div>`);
- confetti(up?44:22)}
+ celebrate(c,xp,items.map(i=>({n:i.n,gain:aw[i.n]||0})).sort((a,b)=>b.gain-a.gain),l1>l0?l1:0,nb)}
+/* Celebration: pops in at the top, never blocks the screen, then goes away on its own (tap to dismiss early). */
+function celebrate(c,xp,gains,up,nb){
+ document.querySelectorAll(".cel,.lvlup").forEach(e=>e.remove());
+ try{navigator.vibrate&&navigator.vibrate(up?[40,60,40,60,80]:[30])}catch(e){}
+ const big=up||nb.length,el=document.createElement("div");el.className="cel";
+ el.innerHTML=xp>0?`<div class="xp">+${xp} XP ${up?"· LEVEL UP! 🎉":"⭐"}</div><div class="gs">${gains.filter(g=>g.gain>0).map(g=>`<span>${emoji(g.n)} ${esc(g.n)} +${g.gain}</span>`).join("")}</div>${nb.map(b=>`<div class="gs"><span style="background:#fff3c4">${b[0]} New badge: ${esc(b[1])}</span></div>`).join("")}`:`<div class="xp">Daily limit reached 🌙</div><p class="sub" style="margin:4px 0 0">Great job today! Come back tomorrow to keep growing.</p>`;
+ document.body.appendChild(el);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("in")));
+ const hide=()=>{el.classList.add("out");setTimeout(()=>el.remove(),400)};
+ el.addEventListener("click",hide);setTimeout(hide,big?5200:3200);
+ if(xp>0){const f=document.createElement("div");f.className="flt";f.textContent="+"+xp+" XP";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
+ if(up){const p=document.createElement("div");p.className="lvlup in";p.innerHTML=`<div class="lc"><div style="font-size:14px;font-weight:900;color:var(--mut)">YOUR HERO EVOLVED!</div>${petHTML(c,up,80)}<h2 style="margin:6px 0 0;font-size:30px;font-weight:900">Level ${up}!</h2><p class="sub">${stage(up)}${esc((PERS[c.kind]||PERS.boy)[0])} · ${TITLES[up-1]}</p>${nextAdd(up-1)?`<p class="sub">New: ${nextAdd(up-1)}</p>`:""}${unl(up)}</div>`;document.body.appendChild(p);setTimeout(()=>p.remove(),3700)}
+ confetti(up?40:10)}
 function confetti(n){const e=["🎉","⭐","✨","🌟","🎈"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="cf";s.textContent=e[i%5];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
 const ov=h=>document.getElementById("ov").innerHTML=h,closeOv=()=>ov("");
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function questsToday(c){const d=Math.floor(Date.now()/864e5),ids=[0,1,2].map(i=>(d*3+i)%QUESTS.length);if(c.qd.d!==day(Date.now()))c.qd={d:day(Date.now()),ids:[]};return ids}
-function chipList(){const c=kid();if(more)return c.skills.map(s=>s.name);return[...new Set([...match(draft.t),...picked])]}
-function chips(){const l=chipList();return(l.length?l.map(n=>`<button class="chip ${picked.has(n)?"on":""}" data-a="pick" data-v="${esc(n)}">${emoji(n)} ${esc(n)}</button>`).join(""):'<p class="sub">Type what you did and skills will pop up here.</p>')+`<button class="chip" data-a="more">${more?"Show fewer":"＋ More skills"}</button>`}
+let an={list:[],clues:[]};
+function chipNames(){const c=kid();an=analyze(draft.t,draft.m);
+ const auto=an.list.map(x=>x.n).filter(n=>!dis.has(n)),sel=new Set([...auto,...picked]);
+ const names=more?[...BASE,...c.skills.map(s=>s.name).filter(n=>!BASE.includes(n))]:[...new Set([...an.list.map(x=>x.n),...picked])];
+ return{names,sel}}
+function chips(){const{names,sel}=chipNames(),sc=n=>(an.list.find(x=>x.n===n)||{}).s;
+ const h=names.length?names.map(n=>`<button class="chip ${sel.has(n)?"on":""}" data-a="pick" data-v="${esc(n)}">${emoji(n)} ${esc(n)}${sc(n)>=.75?" ★":""}</button>`).join(""):'<p class="sub">Type what you did and I will figure out every skill it grows.</p>';
+ const why=an.clues.length?`<p class="sub" style="width:100%;margin:2px 4px">🧠 I noticed: ${an.clues.map(esc).join(", ")}. ★ = main skill</p>`:"";
+ return h+`<button class="chip" data-a="more">${more?"Show fewer":"＋ More skills"}</button>`+why}
+
 
 /* ===== sponsors, videos ===== */
-const sponCard=s=>`<button class="spons" data-a="link" data-n="${esc(s.name)}" data-u="${esc(s.url)}"><span class="tag">${s.demo?"Example ad":"Sponsored"}</span><br>${esc(s.name)}<small>${esc(s.blurb)}</small></button>`;
+const mi=x=>x.mi!=null?x.mi:+(0.3+(hash(x.name)%97)/10).toFixed(1);
+const sponCard=s=>`<button class="spons" data-a="link" data-n="${esc(s.name)}" data-u="${esc(s.url)}"><span class="tag">${s.demo?"Example ad":"Sponsored"}</span><br>${esc(s.name)}<small>${esc(s.blurb)}</small><small style="color:var(--grape)">📍 ${mi(s)} mi away</small></button>`;
 const openSlot=n=>`<button class="spons" data-a="link" data-u="mailto:${esc(AD_EMAIL)}?subject=${encodeURIComponent("Advertise on Real Life Growth: "+n)}"><span class="tag">Your business here</span><br>Teach ${esc(n)} locally?<small>Tap to reach out about sponsoring this skill</small></button>`;
-const localCard=x=>`<button class="spons" data-a="link" data-n="${esc(x.name)}" data-u="${esc(x.url)}"><span class="tag" style="background:${x.free?"var(--mint)":"var(--sun)"}">${x.free?"Free":esc(x.price)}</span>${x.tier!=="listed"?' <span class="tag" style="background:var(--grape);color:#fff">Sponsored</span>':""}${x.demo?' <span class="tag" style="background:#e3e6ff">Example</span>':""}<br>${emoji(x.skill)} ${esc(x.name)}<small>${esc(x.blurb)}</small></button>`;
-const sponFor=n=>{const l=[...SPONSORS.filter(s=>s.skill===n).map(sponCard),...LOCAL.filter(x=>x.skill===n).map(localCard)];return l.join("")};
+const localCard=x=>`<button class="spons" data-a="link" data-n="${esc(x.name)}" data-u="${esc(x.url)}"><span class="tag" style="background:${x.free?"var(--mint)":"var(--sun)"}">${x.free?"Free":esc(x.price)}</span>${x.tier!=="listed"?' <span class="tag" style="background:var(--grape);color:#fff">Sponsored</span>':""}${x.demo?' <span class="tag" style="background:#e3e6ff">Example</span>':""}<br>${emoji(x.skill)} ${esc(x.name)}<small>${esc(x.blurb)}</small><small style="color:var(--grape)">📍 ${mi(x)} mi away</small></button>`;
+const sponFor=n=>{const l=[...SPONSORS.filter(s=>s.skill===n).map(s=>({...s,sp:1})),...LOCAL.filter(x=>x.skill===n)].sort((a,b)=>mi(a)-mi(b)).slice(0,3);return l.length?l.map(x=>x.sp?sponCard(x):localCard(x)).join("")+`<button class="btn s" data-a="nearall" data-v="${esc(n)}" style="width:100%">See all places near me →</button>`:""};
 const yt=n=>"https://www.youtube.com/results?search_query="+encodeURIComponent("how to learn "+n+" for kids beginners");
 const ig=n=>"https://www.instagram.com/explore/tags/kids"+encodeURIComponent(n.toLowerCase().replace(/[^a-z]/g,""))+"/";
 const vidBtn=(t,u,e)=>`<button class="quest vid" data-a="link" data-u="${esc(u)}"><span class="e">${e}</span><span class="g">${esc(t)}</span></button>`;
@@ -310,19 +517,49 @@ function reportView(n){const b=bizList().find(x=>x.name===n)||bizList()[0],h=has
  <button class="btn s" data-a="close">Close</button></div>`}
 const NOTE='<p class="sub" style="margin:14px 4px">Some places pay to be listed here. Always ask a grown-up before you visit or tap a link.</p>';
 function nearView(){
- if(!nk){const cnt=n=>SPONSORS.filter(s=>s.skill===n).length+LOCAL.filter(x=>x.skill===n).length;
-  const ks=Object.keys(SK).sort((a,b)=>!!cnt(b)-!!cnt(a));
-  return`<div class="page"><h2>📍 Near me</h2><p class="sub" style="margin:0 4px 12px">Tap a picture to find places near you to grow that skill.</p><div class="tiles">${ks.map(n=>{const k=cnt(n);return`<button class="tile" data-a="nk" data-v="${esc(n)}" style="background:${tint(n)};${k?"":"opacity:.55"}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${k?k+" near you":"Coming soon"}</small></button>`}).join("")}</div>${NOTE}</div>`}
- const A=LOCAL.filter(x=>x.skill===nk&&(lf==="all"||(lf==="free")===!!x.free)).sort((a,b)=>(b.tier!=="listed")-(a.tier!=="listed")),S=lf==="free"?[]:SPONSORS.filter(s=>s.skill===nk);
- return`<div class="page"><button class="btn s" data-a="nkback">← All skills</button><div style="text-align:center;margin:8px 0"><div style="font-size:72px;line-height:1.2">${emoji(nk)}</div><h2 style="margin:0">${esc(nk)}</h2><p class="sub">Places near you</p></div>
+ const cnt=n=>SPONSORS.filter(s=>s.skill===n).length+LOCAL.filter(x=>x.skill===n).length;
+ const tile=n=>{const k=cnt(n);return`<button class="tile" data-a="nk" data-v="${esc(n)}" style="background:${tint(n)};${k?"":"opacity:.55"}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${k?k+" places":"Coming soon"}</small></button>`};
+ if(!nk)return`<div class="page"><h2>📍 Near me</h2><p class="sub" style="margin:0 4px 12px">Tap a picture to find places near you to grow that skill.</p><div class="tiles">${BASE.map(tile).join("")}</div><h3>More activities</h3><div class="tiles">${EXTRA.map(tile).join("")}</div>${NOTE}</div>`;
+ const all=[...SPONSORS.filter(s=>s.skill===nk).map(s=>({...s,sp:1})),...LOCAL.filter(x=>x.skill===nk)];
+ const okT=x=>lf==="all"||(lf==="free"?!!x.free:!x.free),rank=x=>x.sp?2:x.tier!=="listed"?1:0;
+ const L=all.filter(okT).filter(x=>!rad||mi(x)<=rad).sort((a,b)=>rank(b)-rank(a)||mi(a)-mi(b));
+ const near=all.filter(okT).sort((a,b)=>mi(a)-mi(b))[0];
+ return`<div class="page"><button class="btn s" data-a="nkback">← All skills</button><div style="text-align:center;margin:8px 0"><div style="font-size:72px;line-height:1.2">${emoji(nk)}</div><h2 style="margin:0">${esc(nk)}</h2><p class="sub">${L.length} place${L.length===1?"":"s"}${rad?" within "+rad+" miles":" near you"}${near?" · closest is "+mi(near)+" mi":""}</p></div>
+ <div class="row" style="justify-content:center">${[[3,"3 mi"],[5,"5 mi"],[10,"10 mi"],[0,"Any distance"]].map(f=>`<button class="chip ${rad===f[0]?"on":""}" data-a="rad" data-v="${f[0]}">${f[1]}</button>`).join("")}</div>
  <div class="row" style="justify-content:center">${[["all","All"],["free","🆓 Free"],["paid","🎓 Lessons"]].map(f=>`<button class="chip ${lf===f[0]?"on":""}" data-a="lf" data-v="${f[0]}">${f[1]}</button>`).join("")}</div>
- ${S.map(sponCard).join("")}${A.map(localCard).join("")}${S.length+A.length?"":'<div class="card" style="text-align:center"><div style="font-size:40px">🔭</div>No places listed yet.<br><small class="sub">Check back soon! Try the Ideas tab to grow this skill at home.</small></div>'}${NOTE}</div>`}
+ ${L.map(x=>x.sp?sponCard(x):localCard(x)).join("")||`<div class="card" style="text-align:center"><div style="font-size:40px">🔭</div>${all.length?"Nothing that close yet.":"No places listed yet."}<br>${all.length?'<button class="btn s" data-a="rad" data-v="0" style="margin-top:8px">Show all distances</button>':'<small class="sub">Check back soon! Try the Ideas tab to grow this skill at home.</small>'}</div>`}${NOTE}</div>`}
+const STARTERS=["What was your favorite thing you did this week? What made it fun?","What was something hard that you kept trying anyway?","Who did you help or encourage this week?","What do you want to get better at next week?","What did you learn that surprised you?"];
+function rewardCard(c){const r=(c.rewards||[]).find(x=>!x.done);if(!r)return"";const p=Math.max(0,Math.min(r.cost,c.xp-r.start)),ok=p>=r.cost;return`<h3>🎁 My reward goal</h3><div class="card"><b>${esc(r.name)}</b><div class="bar"><b style="width:${p/r.cost*100}%"></b></div><small class="sub">${ok?"🎉 You earned it! Tell a grown-up!":(r.cost-p)+" XP to go"}</small></div>`}
+function grownView(c){
+ const since=Date.now()-7*864e5,acts=c.activities.filter(a=>+new Date(a.date)>=since),xpw=acts.reduce((t,a)=>t+(+a.xp||0),0),dys=new Set(acts.map(a=>day(a.date))).size;
+ const wk={};acts.forEach(a=>Object.entries(a.skillAwards||{}).forEach(([n,v])=>wk[n]=(wk[n]||0)+v));
+ const top=Object.entries(wk).sort((x,y)=>y[1]-x[1]).slice(0,5),mx=top.length?top[0][1]:1;
+ const tot=CATS.map(([t,ns])=>[t,ns.reduce((q,n)=>q+skXP(c,n),0)]),sum=tot.reduce((q,x)=>q+x[1],0)||1;
+ const low=BASE.map(n=>[n,skXP(c,n)]).sort((x,y)=>x[1]-y[1]).slice(0,3);
+ const di=Math.floor(Date.now()/864e5),st=STARTERS[di%STARTERS.length],tk=top[0]?top[0][0]:null;
+ const stat=(n,l)=>`<div class="sk" style="text-align:center"><b style="font-size:26px">${n}</b><small>${l}</small></div>`;
+ const bar=(lab,w,v)=>`<div class="row" style="flex-wrap:nowrap;align-items:center;margin:6px 0"><small style="width:118px">${lab}</small><div class="bar" style="flex:1;margin:0"><b style="width:${w}%"></b></div><small style="width:36px;text-align:right">${v}</small></div>`;
+ return`<div class="page"><h2>👪 Grown-ups</h2>
+ <div class="row">${db.children.map(x=>`<button class="chip ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${PETS[x.kind]} ${esc(x.name)}</button>`).join("")}</div>
+ <h3>📈 ${esc(c.name)}'s week</h3><div class="grid" style="grid-template-columns:repeat(3,1fr)">${stat(acts.length,"activities")}${stat(xpw,"XP earned")}${stat(dys+"/7","active days")}</div>
+ ${top.length?`<div class="card" style="margin-top:10px"><b>Top skills this week</b>${top.map(([n,v])=>bar(emoji(n)+" "+esc(n),v/mx*100,v)).join("")}</div>`:'<div class="card" style="margin-top:10px"><small class="sub">Nothing logged in the last 7 days yet.</small></div>'}
+ <h3>⚖️ Growth balance</h3><div class="card">${tot.map(([t,v])=>bar(t,v/sum*100,Math.round(v/sum*100)+"%")).join("")}<small class="sub">Share of all-time XP by area. Balanced kids try a bit of everything.</small></div>
+ <h3>🌱 Skills to nurture</h3><p class="sub" style="margin:0 4px 8px">Least-grown skills, with an easy idea to try together. Tap to log it.</p>${low.map(([n])=>{const L=ideasAll(n),i=L[di%L.length];return`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(n)}"><span class="e">${emoji(n)}</span><span class="g">${esc(i)}<small>${esc(n)}</small></span></button>`}).join("")}
+ <h3>💬 Talk about it</h3><div class="card"><b>Conversation starter</b><p style="margin:6px 0">${st}</p>${tk?`<small class="sub">Or ask about ${emoji(tk)} ${esc(tk)}: "What is one thing you would teach a friend about it?"</small>`:""}</div>
+ <h3>🎁 Rewards</h3><div class="card"><small class="sub">Set rewards your child works toward. XP counts from the day you add it.</small>
+ ${(c.rewards||[]).map(r=>{const p=Math.max(0,Math.min(r.cost,c.xp-r.start)),ok=r.done||p>=r.cost;return`<div class="act" style="margin-top:8px"><b>${esc(r.name)}</b> <small>· ${r.cost} XP</small><div class="bar"><b style="width:${r.done?100:p/r.cost*100}%"></b></div><small>${r.done?"✅ Given":ok?"🎉 Earned! Ready to give":(r.cost-p)+" XP to go"}</small><div class="row">${!r.done&&ok?`<button class="btn s" data-a="givew" data-v="${r.id}">Mark as given</button>`:""}<button class="btn r" data-a="delrw" data-v="${r.id}">Remove</button></div></div>`}).join("")}
+ <input id="rw" placeholder="New reward (ice cream trip, movie night...)" value="${esc(rwName)}" maxlength="40" style="margin-top:10px"><div class="row">${[50,100,200,500].map(x=>`<button class="chip ${rwCost===x?"on":""}" data-a="rwcost" data-v="${x}">${x} XP</button>`).join("")}</div><button class="btn s" data-a="addrw">＋ Add reward</button></div>
+ <h3>🧠 How skills are figured out</h3><div class="card"><small class="sub">When your child writes what they did, the app looks for clues and links them to skills. Throwing a baseball grows Baseball, Football, Basketball and Coordination. Practicing hard grows Discipline. Doing something with Dad grows Family Relationship. Skills your child is strong in also lift related ones. If something looks wrong, delete that activity below to undo its XP.</small></div>
+ <h3>🗂 Activity history</h3>${c.activities.slice().reverse().slice(0,30).map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>${new Date(a.date).toLocaleDateString()} · +${a.xp} XP · ${(a.skills||[]).map(esc).join(", ")}</small><div><button class="btn r" data-a="del" data-v="${a.id}">Delete</button></div></div>`).join("")||'<p class="sub">No activities yet.</p>'}
+ <h3>⚙️ Settings</h3><div class="card"><small class="sub">Rename this profile</small><input id="nm" value="${esc(c.name)}" maxlength="20"><div class="row"><button class="btn s" data-a="rename">Save name</button><button class="btn s" data-a="export">Export backup</button><button class="btn s" data-a="import">Import backup</button></div>
+ <small class="sub">Daily XP limit: ${DAILY_CAP}. Everything is saved only on this device, so export a backup now and then.</small>
+ <div class="row"><button class="btn r" data-a="reset">Reset progress</button>${db.children.length>1?'<button class="btn r" data-a="delkid">Delete profile</button>':""}</div></div></div>`}
 function view(){const c=kid(),l=lvl(c.xp),p=pet(c);let h="";
  if(tab==="home"){const prev=TH[l-1],nx=l>=26?prev:TH[l],pct=l>=26?100:(c.xp-prev)/(nx-prev)*100,qs=questsToday(c);
   const sp=SPONSORS.length?SPONSORS[Math.floor(Date.now()/864e5)%SPONSORS.length]:null;
   h=`<div class="top"><h1>🌱 Real Life Growth</h1><div class="chips"><span class="pill">🔥 ${streak(c)} day streak</span><span class="pill">⭐ ${c.xp} XP</span></div></div>
   <div class="hero">${petHTML(c,l)}<h2>${esc(c.name)}</h2><p class="sub">Level ${l} · ${TITLES[l-1]}</p><p class="sub" style="color:var(--grape);margin-top:4px">${stage(l)}${esc((PERS[c.kind]||PERS.boy)[0])} says: “${esc((PERS[c.kind]||PERS.boy)[1])}”</p><div class="bar"><b style="width:${pct}%"></b></div><p class="sub">${l>=26?"Max level!":(nx-c.xp)+" XP to level "+(l+1)+" · adds "+nextAdd(l)}</p></div>
-  <h3>Today's quests</h3>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}
+  ${rewardCard(c)}<h3>Today's quests</h3>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}
   <h3>Recent growth</h3>${c.activities.slice(-3).reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>+${a.xp} XP · ${a.skills.map(esc).join(", ")}</small></div>`).join("")||'<p class="sub" style="padding:0 4px">Nothing yet. Tap the red + to log your first activity!</p>'}
   ${sp?`<h3>Near you</h3>${sponCard(sp)}`:""}`}
  if(tab==="ideas")h=ideasView();
@@ -331,17 +568,14 @@ function view(){const c=kid(),l=lvl(c.xp),p=pet(c);let h="";
   <h3>Skills you grew</h3><div class="row" id="sug">${chips()}</div><button class="btn" data-a="submit" style="margin-top:14px">Save my growth! 🚀</button></div>`;
  if(tab==="skills")h=`<div class="page"><h2>My skills</h2><p class="sub" style="margin:0 4px 12px">Tap a skill for ideas, videos and local lessons.</p><div class="grid">${c.skills.slice().sort((a,b)=>b.xp-a.xp||a.name.localeCompare(b.name)).map(s=>{const sl=lvl(s.xp),pv=TH[sl-1],nx=sl>=26?pv:TH[sl];return`<button class="sk" data-a="skill" data-v="${esc(s.name)}"><span class="e">${emoji(s.name)}</span><b>${esc(s.name)}</b><small>Lv ${sl} · ${s.xp} XP</small><div class="bar" style="height:9px;margin:6px 0 0"><b style="width:${sl>=26?100:(s.xp-pv)/(nx-pv)*100}%"></b></div></button>`}).join("")}</div></div>`;
  if(tab==="local")h=nearView();
- if(tab==="me"||tab==="grown")h=`<div class="page"><h2>Me</h2><div class="row">${db.children.map(x=>`<button class="chip ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${PETS[x.kind]} ${esc(x.name)}</button>`).join("")}<button class="chip" data-a="addkid">＋ Add</button></div>
+ if(tab==="me")h=`<div class="page"><h2>Me</h2><div class="row">${db.children.map(x=>`<button class="chip ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${PETS[x.kind]} ${esc(x.name)}</button>`).join("")}<button class="chip" data-a="addkid">＋ Add</button></div>
   <h3>Pick my character</h3><div class="row">${Object.entries(PETS).map(([k,e])=>{const u=UNLOCK[k]||0,lk=u>l;return`<button class="pick ${c.kind===k?"on":""}" data-a="kind" data-v="${k}" style="${lk?"opacity:.5":""}">${lk?"🔒":e}<small>${lk?"Level "+u:(PERS[k]||[""])[0]}</small></button>`}).join("")}</div>
-  <h3>How my hero evolves</h3><p class="sub" style="margin:0 4px 6px">Every level adds something new!</p>${evoStrip(c,l)}<h3>Badges · ${BADGES.filter(b=>b[3](c)).length}/${BADGES.length}</h3>${BADGES.slice().sort((x,y)=>y[3](c)-x[3](c)).map(b=>{const on=b[3](c);return`<div class="badge ${on?"":"off"}"><span class="e">${b[0]}</span><div><b>${b[1]}</b><br><small class="sub">${b[2]}</small></div></div>`}).join("")}
-  <details><summary>👪 Grown-ups</summary><p class="sub">Rename this profile</p><input id="nm" value="${esc(c.name)}" maxlength="20"><div class="row"><button class="btn s" data-a="rename">Save name</button><button class="btn s" data-a="export">Export backup</button><button class="btn s" data-a="import">Import backup</button></div>
-  <p class="sub">Daily XP limit: ${DAILY_CAP}. Delete a mistaken activity to reverse its XP.</p>${c.activities.slice().reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>${new Date(a.date).toLocaleDateString()} · +${a.xp} XP</small><div><button class="btn r" data-a="del" data-v="${a.id}">Delete</button></div></div>`).join("")||'<p class="sub">No activities yet.</p>'}
-  <h3 style="margin:18px 0 8px;font-size:16px">🏪 For local businesses</h3><p class="sub">Sponsor skills and reach local families.</p>${TIERS.map(t=>`<div class="act"><b>${t[0]} · ${t[1]}</b><br><small>${t[2]}</small></div>`).join("")}<div class="act" style="background:#d6fbef"><b>Example revenue</b><br><small>12 Listed + 8 Featured + 3 Spotlight = $1,350 / month. Illustration only, not a forecast.</small></div><div class="row"><button class="btn s" data-a="report" data-v="${esc("Sample Batting Cages & Lessons")}">📊 Sample report</button><button class="btn s" data-a="link" data-u="mailto:${esc(AD_EMAIL)}?subject=${encodeURIComponent("Advertise on Real Life Growth")}">Get listed</button></div>
-  <div class="row"><button class="btn r" data-a="reset">Reset progress</button>${db.children.length>1?'<button class="btn r" data-a="delkid">Delete profile</button>':""}</div></details></div>`;if(tab==="grown"){const i=h.indexOf("</summary>")+10;h='<div class="page"><h2>👪 Grown-ups</h2><div class="card">'+h.slice(i,h.lastIndexOf("</details>"))+'</div></div>'}else if(tab==="me"){h=h.slice(0,h.indexOf("<details>"))+"</div>"}
+  <h3>How my hero evolves</h3><p class="sub" style="margin:0 4px 6px">Every level adds something new!</p>${evoStrip(c,l)}<h3>Badges · ${BADGES.filter(b=>b[3](c)).length}/${BADGES.length}</h3>${BADGES.slice().sort((x,y)=>y[3](c)-x[3](c)).map(b=>{const on=b[3](c);return`<div class="badge ${on?"":"off"}"><span class="e">${b[0]}</span><div><b>${b[1]}</b><br><small class="sub">${b[2]}</small></div></div>`}).join("")}</div>`;
+ if(tab==="grown")h=grownView(c);
  return h}
 function render(){document.getElementById("app").innerHTML=view();
  document.getElementById("nav").innerHTML=[["home","🏠","Home"],["skills","🌟","Skills"],["ideas","💡","Ideas"],["log","＋","Log","plus"],["local","📍","Near me"],["me","🙂","Me"],["grown","👪","Grown-ups"]].map(n=>`<button class="${n[3]||""} ${tab===n[0]?"on":""}" data-a="tab" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
- const t=document.getElementById("txt");if(t)t.addEventListener("input",()=>{draft.t=t.value;match(t.value).forEach(n=>{if(!dis.has(n))picked.add(n)});document.getElementById("sug").innerHTML=chips()})}
+ const rw=document.getElementById("rw");if(rw)rw.addEventListener("input",()=>{rwName=rw.value});const t=document.getElementById("txt");if(t)t.addEventListener("input",()=>{draft.t=t.value;document.getElementById("sug").innerHTML=chips()})}
 function go(t){tab=t;render();scrollTo(0,0)}
 function sync(){const t=document.getElementById("txt");if(t)draft.t=t.value}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,c=kid();sync();
@@ -356,10 +590,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a==="report")ov(reportView(v))
  else if(a==="lf"){lf=v;render()}
  else if(a==="min"){draft.m=+v;render()}
- else if(a==="pick"){if(picked.has(v)){picked.delete(v);dis.add(v)}else{picked.add(v);dis.delete(v)}document.getElementById("sug").innerHTML=chips()}
+ else if(a==="pick"){const sel=chipNames().sel;if(sel.has(v)){picked.delete(v);if(an.list.some(x=>x.n===v))dis.add(v)}else{dis.delete(v);picked.add(v)}document.getElementById("sug").innerHTML=chips()}
  else if(a==="more"){more=!more;document.getElementById("sug").innerHTML=chips()}
- else if(a==="submit"){if(!draft.t.trim())return toast("Tell us what you did first!");match(draft.t).forEach(n=>{if(!dis.has(n))picked.add(n)});if(!picked.size)return toast("Pick at least one skill");commit(c,draft.t.trim(),draft.m,[...picked]);draft={t:"",m:20};picked=new Set;dis=new Set;more=false;tab="home";render()}
- else if(a==="quest"){questsToday(c);if(c.qd.ids.includes(+v))return;c.qd.ids.push(+v);commit(c,QUESTS[v][0],10,[QUESTS[v][1]],10);render()}
+ else if(a==="submit"){if(!draft.t.trim())return toast("Tell us what you did first!");const{sel}=chipNames();if(!sel.size)return toast("Pick at least one skill");const items=[...sel].map(n=>({n,s:(an.list.find(x=>x.n===n)||{s:.6}).s}));commit(c,draft.t.trim(),draft.m,items);draft={t:"",m:20};picked=new Set;dis=new Set;more=false;tab="home";render();scrollTo(0,0);setTimeout(()=>{const pe=document.querySelector(".hero .pet");if(pe)pe.classList.add("cheer")},60)}
+ else if(a==="quest"){questsToday(c);if(c.qd.ids.includes(+v))return;c.qd.ids.push(+v);const q=QUESTS[v],base=analyze(q[0],10).list.filter(x=>x.n!==q[1]);commit(c,q[0],10,[{n:q[1],s:1},...base],10);render();setTimeout(()=>{const pe=document.querySelector(".hero .pet");if(pe)pe.classList.add("cheer")},60)}
+ else if(a==="nearall"){nk=v;tab="local";render();scrollTo(0,0)}
+ else if(a==="rad"){rad=+v;render()}
+ else if(a==="rwcost"){rwCost=+v;render()}
+ else if(a==="addrw"){const n=rwName.trim();if(!n)return toast("Name the reward first");c.rewards.push({id:uid(),name:n,cost:rwCost,start:c.xp,done:false});rwName="";save();render()}
+ else if(a==="givew"){const r=c.rewards.find(x=>x.id===v);if(r){r.done=true;save();render();toast("Marked as given 🎉")}}
+ else if(a==="delrw"){c.rewards=c.rewards.filter(x=>x.id!==v);save();render()}
  else if(a==="skill"){ik=v;seen([...SPONSORS,...LOCAL].filter(x=>x.skill===v));go("ideas")}
  else if(a==="idea"){draft.t=v;picked=new Set([b.dataset.s]);dis=new Set;closeOv();go("log")}
  else if(a==="who"){aid=v;save();render()}
