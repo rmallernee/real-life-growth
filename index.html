@@ -29,6 +29,24 @@ h4{font-size:16px;font-weight:900;margin:18px 0 8px}
 .card{background:#fff;border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:0 4px 0 #d3d8ff}
 .quest{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 #d3d8ff;font-weight:800}
 .quest .e{font-size:30px}.quest span.g{flex:1}.quest small{display:block;color:var(--mut);font-weight:700}
+.quest{touch-action:pan-y;user-select:none;-webkit-user-select:none}.quest.fly{transition:transform .25s ease,opacity .25s ease}
+.gc{position:relative;touch-action:pan-y}.gc svg{width:100%;height:auto;display:block}
+.gtip{display:none;position:absolute;top:4px;background:#1d1747;color:#fff;border-radius:10px;padding:6px 9px;font-size:12px;pointer-events:none;white-space:nowrap;z-index:3}
+.gtip i,.glg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.glg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 2px 0;font-size:12px;font-weight:800}
+.news{background:#fbf6e9;color:#2b2418;font-family:Georgia,'Times New Roman',serif;text-align:left;padding:16px 16px 20px;border-radius:22px;max-width:440px;width:100%;max-height:92vh;overflow:auto;animation:pop .4s}
+.news *{font-family:inherit}.news .mast{text-align:center;border-top:4px double #2b2418;border-bottom:4px double #2b2418;padding:8px 0 6px;margin-bottom:8px}
+.news .mast b{display:block;font-size:27px;letter-spacing:1px;font-weight:900}.news .mast small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5f48;font-weight:700}
+.news h1{font-size:25px;line-height:1.15;margin:10px 0 4px;color:#2b2418}.news h4{margin:16px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid #2b2418;padding-bottom:3px;color:#2b2418}
+.news p{margin:6px 0;font-size:15px;line-height:1.5;font-weight:400;color:#2b2418}.news .dek{font-style:italic;color:#6b5f48;font-size:15px;margin:0 0 6px}
+.news .tag{display:inline-block;background:#b3261e;color:#fff;font-family:system-ui,sans-serif;font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 8px;border-radius:3px}
+.news .nums{display:flex;border-top:1px solid #2b2418;border-bottom:1px solid #2b2418;margin:12px 0}.news .nums>div{flex:1;text-align:center;padding:8px 2px;border-right:1px solid #cfc6ad}.news .nums>div:last-child{border:0}
+.news .nums b{display:block;font-size:22px}.news .nums small{font-size:11px;color:#6b5f48;font-weight:700}
+.news .tb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.news .tb span.l{width:96px;flex:none;font-weight:700}.news .tb .t{flex:1;background:#e9e1c9;height:12px;border-radius:2px}.news .tb .t i{display:block;height:100%;background:#2b2418;border-radius:2px}.news .tb span.v{width:52px;text-align:right;flex:none;color:#6b5f48}
+.news .days{display:flex;gap:6px;align-items:flex-end;height:90px;margin:8px 0 2px}.news .days>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:#6b5f48}.news .days i{display:block;width:100%;background:#2b2418;border-radius:3px 3px 0 0;min-height:2px}
+.news .cr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted #b8ae92}.news .cr>span{font-size:30px}.news .cr small{display:block;color:#6b5f48;font-size:13px;line-height:1.35}
+.news .gc svg text{font-family:system-ui,sans-serif}.news .sw2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.news .sw2 button{border:1.5px solid #2b2418;background:transparent;border-radius:20px;padding:4px 12px;font:700 13px system-ui,sans-serif;color:#2b2418}.news .sw2 button.on{background:#2b2418;color:#fbf6e9}
+.news .btn{font-family:system-ui,sans-serif}.gzb{display:flex;align-items:center;gap:12px;background:#fbf6e9;border:2px solid #2b2418;border-radius:16px;padding:12px 14px;margin:10px 0;width:100%;text-align:left;font-family:Georgia,serif;color:#2b2418;box-shadow:0 4px 0 #cfc6ad}.gzb b{font-size:17px;display:block}.gzb small{color:#6b5f48;font-weight:400;font-size:13px}.gzb .e{font-size:30px}.gst>div{flex:1;background:#f3f1ff;border-radius:14px;padding:8px 10px}.gst b{display:block;font-size:20px}.gst small{color:var(--mut);font-weight:800;font-size:11px}
 .quest.bonus{background:linear-gradient(90deg,#fff3c4,#fff);border:2px dashed #f5b81c}.quest.done{background:#d6fbef;box-shadow:0 4px 0 #9fe8d2;opacity:.85}
 .quest.vid{background:#f4f1ff}
 .spons{display:block;width:100%;text-align:left;background:#fff8e1;border:3px dashed var(--sun);border-radius:20px;padding:12px 14px;margin-bottom:10px;font-weight:800}
@@ -317,8 +335,8 @@ const noisy=(a,b)=>1-(1-a)*(1-b);
 const STOP=new Set("with that this from have then were when what they them about today just some also went gave really very much into over after before while because there their been did does doing minutes minute hour hours time mom dad mommy daddy and the for was our out had got get her his she him its who how".split(" "));
 const kwOf=t=>[...new Set((String(t).toLowerCase().match(/[a-z]{3,}/g)||[]).filter(w=>!STOP.has(w)))];
 function learnFrom(c,text,auto,sel){db.learn=db.learn||[];const add=[...sel].filter(n=>!auto.includes(n)),rm=auto.filter(n=>!sel.has(n));if(!add.length&&!rm.length)return;
- const k=kwOf(text).sort((a,b)=>b.length-a.length).slice(0,5).sort();if(!k.length)return;
- let e=db.learn.find(x=>x.k.join()===k.join());if(!e){e={k,s:[],x:[]};db.learn.push(e);if(db.learn.length>120)db.learn.shift()}
+ const k=kwOf(text).sort((a,b)=>b.length-a.length).slice(0,6).sort();if(!k.length)return;
+ let e=db.learn.find(x=>x.k.join()===k.join());if(!e){e={k,s:[],x:[]};db.learn.push(e);if(db.learn.length>500)db.learn.shift()}
  add.forEach(n=>{if(!e.s.includes(n))e.s.push(n);e.x=e.x.filter(m=>m!==n)});rm.forEach(n=>{if(!e.x.includes(n))e.x.push(n);e.s=e.s.filter(m=>m!==n)})}
 const PHYS=["Baseball","Basketball","Football","Golf","Running","Strength","Fitness","Coordination","Soccer","Swimming","Tennis","Dance","Gymnastics","Martial Arts","Cycling"];
 const PASSIVE=/\b(read|reading|book|books|watch(ed|ing)?|videos?|tv|movie|stor(y|ies)|learn(ed|ing)? about|wrote|writing|essay|poems?|studied|study|trivia|quiz|documentary|listened|talked about|drew|drawing|painted)\b/i;
@@ -332,6 +350,7 @@ function analyze(text,minutes){
  const kc=(typeof kid==="function"&&kid())||{},tw=new Set(kwOf(t)),RM=new Set();
  ((typeof db!=="undefined"&&db.learn)||[]).forEach(e=>{if(e.k.filter(w=>tw.has(w)).length>=Math.min(2,e.k.length)){e.s.forEach(n=>{clues.push("what you taught me");add(n,.85,"remembered")});(e.x||[]).forEach(n=>RM.add(n))}});
  if(!clues.length)return{list:[],clues:[]};
+ {const wt=weightOf(t);if(wt.m>1)clues.push("⭐ counts extra: "+wt.why.join(" + "))}
  if(PASSIVE.test(t)&&!ACTIVE.test(t))PHYS.forEach(n=>{if(S[n]){S[n]*=.15;if(W[n])W[n].w*=.15}});
  if(EFFORT.test(t)){clues.push("worked hard");add("Discipline",.75,"worked hard")}
  const direct=Object.assign({},S);
@@ -491,6 +510,129 @@ function careerDetail(name){const c=kid(),r=CAREERS.find(x=>x[1]===name);if(!r)r
  const road=x?`<div style="background:rgba(0,0,0,.05);border-radius:14px;padding:10px 12px;margin:6px 0">${x.facts.map(f=>`<div style="margin:4px 0"><small>💡 ${esc(f)}</small></div>`).join("")}<small class="sub">${esc(x.src)}</small></div>`:"";
  const nav=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;position:sticky;top:-18px;z-index:2"><button class="btn s" data-a="career" data-v="${esc(pv[1])}">◀ ${pv[0]}</button><small class="sub" style="font-weight:900">${ix+1} of ${CAREERS.length}</small><button class="btn s" data-a="career" data-v="${esc(nx[1])}">${nx[0]} ▶</button></div>`;
  return`<div class="box" style="text-align:left;padding:18px;max-height:90vh;overflow:auto">${nav}${hero}<p class="sub" style="margin:8px 0">${esc(r[3])}</p>${road}<div style="font-weight:900;margin-top:10px">Top 10 skills</div><small class="sub">Your skills today match ${pct}% of this list. Tap a skill for ideas to grow it.</small><div class="bar" style="height:10px;margin:6px 0 8px"><b style="width:${pct}%"></b></div>${r[2].map((n,i)=>{const xp=skXP(c,n),l=lvl(xp);return`<button class="arow" data-a="cskill" data-v="${esc(n)}" style="width:100%;border:0;text-align:left;font:inherit"><span style="font-weight:900;width:22px;color:var(--grape)">${i+1}</span><span class="e" style="font-size:24px">${emoji(n)}</span><div><b>${esc(n)}</b><small>Lv ${l} · ${xp} XP</small></div></button>`}).join("")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn s" data-a="careers">All jobs</button></div></div>`}
+
+let swiped=0;
+(function(){let sx=0,sy=0,el=null,dx=0,mv=false;
+ document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".quest[data-a=quest]");if(!b||b.classList.contains("done")){el=null;return}el=b;sx=e.clientX;sy=e.clientY;dx=0;mv=false;b.classList.remove("fly")});
+ document.addEventListener("pointermove",e=>{if(!el)return;const x=e.clientX-sx,y=e.clientY-sy;if(!mv&&Math.abs(x)>12&&Math.abs(x)>Math.abs(y)*1.4)mv=true;if(mv){dx=x;el.style.transform="translateX("+x+"px) rotate("+x/45+"deg)";el.style.opacity=Math.max(.25,1-Math.abs(x)/320)}});
+ const end=()=>{if(!el)return;const b=el;el=null;if(!mv)return;swiped=Date.now();b.classList.add("fly");
+  if(Math.abs(dx)>90){b.style.transform="translateX("+(dx>0?520:-520)+"px)";b.style.opacity=0;const id=+b.dataset.v;
+   setTimeout(()=>{const c=kid();questsToday(c);c.qd.skip=c.qd.skip||[];if(!c.qd.skip.includes(id))c.qd.skip.push(id);save();render();toast("Skipped! Here is a new quest ✨")},240)}
+  else{b.style.transform="";b.style.opacity=""}};
+ document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+ document.addEventListener("click",e=>{if(Date.now()-swiped<350){e.stopPropagation();e.preventDefault()}},true)})();
+
+/* Extra weight for bigger activities */
+const WCUES=[
+ [/\b(games?|tournaments?|matches|match|competitions?|competed|meet|races?|raced|recital|performance|performed|concert|contests?|championships?|scrimmage|playoffs?|audition(ed)?|pageant|science fair|spelling bee)\b/,"a real game or event"],
+ [/\b(first time|for the first|learned (to|how)|finally|personal best|new record|mastered|earned|finished (a|the|my) (book|project|whole)|completed|accomplished|achieved|won|beat my|best ever|never done)\b/,"a new milestone"],
+ [/\b(hardest|challenging|challenge|tough|exhausted|sweat\w*|pushed|all day|marathon|hiked?|hill|overtime|double)\b/,"a tough challenge"],
+ [/\b(helped|volunteer\w*|served|taught|teach(ing)?|coached|led|organized|comforted|donated|forgave|apologi[sz]ed)\b/,"helping others"],
+ [/\b(built|created|designed|invented|cooked (dinner|supper|a meal)|baked|made (a|an|the|my) (cake|pie|turkey|meal|dinner|project|model|robot|fort|costume)|wrote (a|an|my) (story|song|poem|report|essay)|composed|painted|sculpt\w*)\b/,"making something big"]];
+function weightOf(text){const t=String(text||"").toLowerCase().replace(/video games?/g,"");const why=[];WCUES.forEach(([re,w])=>{if(re.test(t))why.push(w)});
+ return{m:why.length?[1,1.25,1.45,1.6][Math.min(3,why.length)]:1,why}}
+
+/* Remember past logs: teach the memory from every activity already saved (runs once) */
+function backfillLearn(){if(db.bf2)return;
+ try{db.children.forEach(c=>{(c.activities||[]).forEach(a=>{const tx=a.text||"";if(!tx||/^🎁/.test(tx)||QUESTS.some(q=>tx.indexOf(q[0])===0))return;
+  const sel=new Set(a.skills||[]);if(!sel.size)return;const auto=analyze(tx,a.minutes).list.map(x=>x.n);learnFrom(c,tx,auto,sel)})})}catch(e){}
+ db.bf2=1;save()}
+
+/* Growth charts */
+let gr=30;const CH={};
+const GCOL=["#257de0","#f47230","#00b894","#f2a600","#ee7fac"];
+const dkey=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const gfmt=t=>new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const mid0=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+function gDays(){const end=mid0(Date.now());let n=gr;
+ if(!n){let f=end;db.children.forEach(c=>c.activities.forEach(a=>{const t=mid0(new Date(a.date).getTime());if(t<f)f=t}));n=Math.max(7,Math.round((end-f)/864e5)+1)}
+ const out=[];for(let i=n-1;i>=0;i--){const d=new Date(end);d.setDate(d.getDate()-i);out.push(d.getTime())}return out}
+function gSeries(days,items){const idx=new Map(days.map((t,i)=>[dkey(t),i])),first=days[0];
+ return items.map(it=>{const add=days.map(()=>0);let base=0;
+  it.acts.forEach(a=>{const v=it.fn(a);if(!v)return;const t=new Date(a.date).getTime();if(t<first)base+=v;else{const i=idx.get(dkey(t));if(i!==undefined)add[i]+=v}});
+  let run=base;const ys=add.map(v=>run+=v);return{name:it.name,color:it.color,ys,base}})}
+const gNice=r=>{const p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p};
+function lineChart(id,ser,days){const W=340,H=190,L=38,R=ser.length>1?72:58,T=12,B=24,pw=W-L-R,ph=H-T-B,n=days.length;
+ const mx=Math.max(...ser.map(s=>Math.max(...s.ys))),mn=Math.min(...ser.map(s=>Math.min(...s.ys)));
+ const step=gNice(Math.max(mx-mn,4)/4),lo=Math.floor(mn/step)*step,k=Math.max(2,Math.ceil((mx-lo)/step)),hi=lo+k*step;
+ const X=i=>L+(n===1?pw/2:i*pw/(n-1)),Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+ let g="";for(let i=0;i<=k;i++){const v=lo+i*step,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e6e3f7" stroke-width="1"/><text x="${L-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#6c6896">${Math.round(v)}</text>`}
+ const xl=[[0,"start"],[Math.floor((n-1)/2),"middle"],[n-1,"end"]].filter((a,i,arr)=>n>2||i!==1).map(([i,an])=>`<text x="${X(i)}" y="${H-6}" text-anchor="${an}" font-size="10" fill="#6c6896">${gfmt(days[i])}</text>`).join("");
+ const lines=ser.map(s=>`<path d="M${s.ys.map((v,i)=>X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("L")}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+ const dots=ser.map(s=>`<circle cx="${X(n-1)}" cy="${Y(s.ys[n-1])}" r="4" fill="${s.color}" stroke="#fff" stroke-width="2"/>`).join("");
+ const lab=ser.map(s=>({s,y:Y(s.ys[n-1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<12)lab[i].y=lab[i-1].y+12;
+ const labels=lab.map(o=>`<text x="${X(n-1)+9}" y="${o.y+3.5}" font-size="10.5" font-weight="800" fill="#1d1747">${esc(o.s.name.length>9?o.s.name.slice(0,8)+"…":o.s.name)}</text>`).join("");
+ CH[id]={days,ser,W,L,pw,n};
+ return`<div class="gc" data-id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of growth over time">${g}${xl}${lines}<line class="gx" x1="0" x2="0" y1="${T}" y2="${T+ph}" stroke="#a9a5d4" stroke-width="1" style="opacity:0"/>${dots}${labels}</svg><div class="gtip"></div></div>`}
+function gHover(e){const w=e.target.closest&&e.target.closest(".gc");if(!w)return;const d=CH[w.dataset.id];if(!d)return;const svg=w.querySelector("svg"),r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*d.W;
+ let i=d.n===1?0:Math.round((px-d.L)/d.pw*(d.n-1));i=Math.max(0,Math.min(d.n-1,i));const xx=d.L+(d.n===1?d.pw/2:i*d.pw/(d.n-1)),ln=svg.querySelector(".gx");ln.setAttribute("x1",xx);ln.setAttribute("x2",xx);ln.style.opacity=1;
+ const tip=w.querySelector(".gtip");tip.innerHTML="<b>"+gfmt(d.days[i])+"</b>"+d.ser.map(s=>`<div><i style="background:${s.color}"></i>${esc(s.name)} <b>${s.ys[i]}</b> XP</div>`).join("");tip.style.display="block";
+ const tw=tip.offsetWidth,px2=xx/d.W*r.width;let left=px2+10;if(left+tw>r.width)left=px2-tw-10;tip.style.left=Math.max(0,left)+"px"}
+document.addEventListener("pointermove",gHover);document.addEventListener("pointerdown",gHover);
+document.addEventListener("pointerout",e=>{const w=e.target.closest&&e.target.closest(".gc");if(w&&!w.contains(e.relatedTarget)){const t=w.querySelector(".gtip"),l=w.querySelector(".gx");if(t)t.style.display="none";if(l)l.style.opacity=0}});
+function gBlock(id,title,sub,ser,days){
+ const flat=!ser.length||ser.every(s=>s.ys[s.ys.length-1]===s.ys[0]);
+ const legend=ser.length>1?`<div class="glg">${ser.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>`:"";
+ const tbl=`<details style="margin-top:8px"><summary><small>Show the numbers</small></summary><table style="width:100%;font-size:13px;margin-top:6px;border-collapse:collapse"><tr style="text-align:center;color:#6c6896"><th align="left">Name</th><th>Before</th><th>Now</th><th>Gained</th></tr>${ser.map(s=>`<tr style="text-align:center"><td align="left"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${s.color};margin-right:5px"></i>${esc(s.name)}</td><td>${s.base}</td><td>${s.ys[s.ys.length-1]}</td><td><b>+${s.ys[s.ys.length-1]-s.base}</b></td></tr>`).join("")}</table></details>`;
+ return`<div style="margin-top:14px"><b>${title}</b><br><small class="sub">${sub}</small>${flat?'<p class="sub" style="margin:10px 4px">No activity logged in this time range yet. Log something and the line will start climbing! 📈</p>':lineChart(id,ser,days)+legend+tbl}</div>`}
+function growthHTML(c){
+ const sec=(ic,bg,t)=>`<div class="sec"><span style="background:${bg}">${ic}</span><h3>${t}</h3></div>`,days=gDays(),kids=db.children;
+ const k1=gSeries(days,kids.map((x,i)=>({name:x.name,color:GCOL[i%5],acts:x.activities,fn:a=>a.xp||0})));
+ const top=c.skills.slice().sort((a,b)=>b.xp-a.xp).filter(s=>s.xp>0).slice(0,5);
+ const k2=gSeries(days,top.map((s,i)=>({name:s.name,color:GCOL[i],acts:c.activities,fn:a=>a.skillAwards&&a.skillAwards[s.name]!==undefined?a.skillAwards[s.name]:((a.skills||[]).includes(s.name)?Math.round((a.xp||0)/((a.skills||[]).length||1)):0)})));
+ const W7=6048e5,wk=(a0,a1)=>c.activities.filter(a=>{const t=Date.now()-new Date(a.date).getTime();return t>=a0&&t<a1}),cur=wk(0,W7),prev=wk(W7,2*W7),sm=(l,f)=>l.reduce((t,a)=>t+f(a),0);
+ const xc=sm(cur,a=>a.xp||0),xp0=sm(prev,a=>a.xp||0),dd=new Set(cur.map(a=>dkey(new Date(a.date).getTime()))).size,mn=sm(cur,a=>a.minutes||0),df=xc-xp0;
+ return`${sec("📈","#e3f7ee","Growth")}<div class="card"><div class="gst"><div><b>${xc}</b><small>XP this week</small></div><div><b>${dd}/7</b><small>active days</small></div><div><b>${mn>=60?Math.round(mn/6)/10+" h":mn+" min"}</b><small>logged this week</small></div></div>
+ <small class="sub">${df>0?"▲ "+df+" XP more than last week":df<0?"▼ "+(-df)+" XP less than last week":"Same XP as last week"} · ${esc(c.name)}</small>
+ <div class="row" style="margin-top:8px">${[["7","7 days"],["30","30 days"],["0","All time"]].map(r=>`<button class="chip ${String(gr)===r[0]?"on":""}" data-a="grange" data-v="${r[0]}">${r[1]}</button>`).join("")}</div>
+ ${gBlock("g1","Total XP over time","Each line is one explorer. Tap or slide across the chart for daily numbers.",k1,days)}
+ ${gBlock("g2","Skills growing most","Top skills for "+esc(c.name)+" (cumulative XP).",k2,days)}</div>`}
+
+/* ===== Weekly Gazette ===== */
+const wkKey=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const awOf=(a,n)=>a.skillAwards&&a.skillAwards[n]!==undefined?a.skillAwards[n]:((a.skills||[]).includes(n)?Math.round((a.xp||0)/((a.skills||[]).length||1)):0);
+const joinL=l=>l.length<2?l.join(""):l.length===2?l[0]+" and "+l[1]:l.slice(0,-1).join(", ")+", and "+l[l.length-1];
+const fmtMin=m=>m>=60?(Math.round(m/6)/10)+" hr":m+" min";
+function gzData(c){const now=Date.now(),W=6048e5,inW=(a,o)=>{const t=now-new Date(a.date).getTime();return t>=o*W&&t<(o+1)*W};
+ const cur=c.activities.filter(a=>inW(a,0)),prev=c.activities.filter(a=>inW(a,1)),wx={},wm={};
+ cur.forEach(a=>{const names=new Set([...(a.skills||[]),...Object.keys(a.skillAwards||{})]);names.forEach(n=>{const v=awOf(a,n);if(v)wx[n]=(wx[n]||0)+v;if((a.skills||[]).includes(n))wm[n]=(wm[n]||0)+(a.minutes||0)})});
+ const xp=cur.reduce((t,a)=>t+(a.xp||0),0),px=prev.reduce((t,a)=>t+(a.xp||0),0),mins=cur.reduce((t,a)=>t+(a.minutes||0),0),
+ dayset=new Set(cur.map(a=>day(a.date))),top=Object.entries(wx).sort((a,b)=>b[1]-a[1]);
+ const dl=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);dl.push({d,m:cur.filter(a=>day(a.date)===day(d)).reduce((t,a)=>t+(a.minutes||0),0)})}
+ return{cur,prev,wx,wm,xp,px,mins,days:dayset.size,top,dl}}
+function gzCareers(c,D){let src=D.wx,note="";if(Object.values(D.wx).reduce((t,v)=>t+v,0)<20||D.cur.length<2){src={};c.skills.forEach(s=>{if(s.xp)src[s.name]=s.xp});note="Not much was logged this week, so this looks at everything "+c.name+" has grown so far."}
+ const r=CAREERS.map(x=>{let sc=0,m=[];x[2].forEach((n,i)=>{const v=src[n]||0;if(v){sc+=v*(10-i);m.push(n)}});return{x,sc,m}}).filter(o=>o.m.length>=2).sort((a,b)=>b.sc-a.sc).slice(0,3);return{list:r,note,src}}
+function gazetteHTML(c){
+ const D=gzData(c),n=esc(c.name),t1=D.top[0],t2=D.top[1],t3=D.top[2],d1=new Date(Date.now()-6*864e5),d2=new Date(),
+ range=gfmt(d1)+" – "+gfmt(d2),ed=Math.max(1,Math.ceil((Date.now()-Math.min(...db.children.flatMap(x=>x.activities.map(a=>new Date(a.date).getTime())).concat([Date.now()])))/6048e5));
+ const none=!D.cur.length,pct=D.px>0?Math.round((D.xp-D.px)/D.px*100):0;
+ let head,dek;
+ if(none){head=n+"'s Week: A Quiet Stretch, A Fresh Start Ahead";dek="Nothing was logged in the last 7 days. Tap the red + to start the next chapter."}
+ else if(D.px>0&&D.xp>D.px*1.2){head="Growth Surge! "+n+" Climbs "+pct+"% Over Last Week";dek=t1[0]+" leads the way"+(t2?", with "+t2[0]+" close behind":"")+"."}
+ else if(D.days>=5){head=n+" Shows Up "+D.days+" Days This Week";dek="Steady effort adds up. "+t1[0]+" took the top spot"+(t2?" and "+t2[0]+" followed":"")+"."}
+ else{head=n+"'s Week: "+t1[0]+" Takes the Lead";dek=t2?"Also growing: "+joinL([t2[0],...(t3?[t3[0]]:[])])+".":"One skill shining this week."}
+ const lead=none?"":`<p><b>${n}</b> logged <b>${D.cur.length}</b> ${D.cur.length===1?"activity":"activities"} over <b>${D.days}</b> active ${D.days===1?"day":"days"}, spending about <b>${fmtMin(D.mins)}</b> growing and earning <b>${D.xp} XP</b>${D.px>0?(D.xp>=D.px?", up from "+D.px+" XP the week before":", compared with "+D.px+" XP the week before"):""}. ${t1?`<b>${esc(t1[0])}</b> led the week with ${t1[1]} XP`:""}${streak(c)>1?`, and the ${streak(c)}-day streak is still alive`:""}.</p>`;
+ const maxM=Math.max(1,...D.dl.map(x=>x.m)),wmL=Object.entries(D.wm).sort((a,b)=>b[1]-a[1]).slice(0,6),maxS=Math.max(1,...wmL.map(x=>x[1]));
+ const time=none?"":`<h4>Where the time went</h4><div class="days">${D.dl.map(x=>`<div>${x.m?`<span>${x.m}</span>`:""}<i style="height:${Math.round(x.m/maxM*62)}px"></i><span style="margin-top:3px">${x.d.toLocaleDateString(undefined,{weekday:"short"}).slice(0,3)}</span></div>`).join("")}</div><p style="font-size:12px;color:#6b5f48;margin:0 0 8px">Minutes logged each day.</p>${wmL.map(([k,v])=>`<div class="tb"><span class="l">${emoji(k)} ${esc(k)}</span><span class="t"><i style="width:${Math.round(v/maxS*100)}%"></i></span><span class="v">${fmtMin(v)}</span></div>`).join("")}<p style="font-size:12px;color:#6b5f48">One activity can grow several skills, so these times can overlap.</p>`;
+ const days7=gDays().slice(-7),ser=gSeries(days7,D.top.slice(0,4).map(([k],i)=>({name:k,color:GCOL[i],acts:c.activities,fn:a=>awOf(a,k)}))),
+ chart=none?"":`<h4>Growth this week</h4>${lineChart("gz1",ser,days7)}<div class="glg" style="color:#2b2418">${ser.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)} +${s.ys[s.ys.length-1]-s.base}</span>`).join("")}</div>`;
+ const K=gzCareers(c,D),focus=Object.entries(K.src).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const car=K.list.length?`<h4>What this shows</h4><p>${K.note?K.note+" ":""}Right now ${n} is putting energy into <b>${esc(joinL(focus))}</b>. Those skills show up in the top 10 for these careers:</p>${K.list.map(o=>`<div class="cr"><span>${o.x[0]}</span><div><b>${esc(o.x[1])}</b><small>Matching skills: ${esc(o.m.slice(0,4).join(", "))}</small><small>${esc(o.x[3].split(". ")[0].replace(/\.$/,""))}.</small></div></div>`).join("")}<p style="font-size:14px;font-style:italic">This is a peek at what ${n} finds interesting right now, not a decision. Kids change their minds many times, and every one of these skills helps in any job.</p>`:"";
+ const best=K.list[0];let chal="";
+ if(best){const low=best.x[2].map((k,i)=>({k,i,v:skXP(c,k)})).sort((a,b)=>a.v-b.v||a.i-b.i)[0];chal=`<h4>Next week's challenge</h4><p>Try growing <b>${emoji(low.k)} ${esc(low.k)}</b> a little each day. It is in the top 10 for ${esc(best.x[1])}${low.v?" and "+n+" has only "+low.v+" XP there so far":" and "+n+" has not started it yet"}. Open the Ideas tab for things to try.</p>`}
+ const talk=startPool(c),q=talk[(c.activities.length*7+new Date().getDate())%talk.length];
+ const fam=db.children.length>1?`<h4>Family scoreboard</h4>${(()=>{const L=db.children.map(x=>({n:x.name,v:gzData(x).xp})),m=Math.max(1,...L.map(x=>x.v));return L.map(x=>`<div class="tb"><span class="l">${esc(x.n)}</span><span class="t"><i style="width:${Math.round(x.v/m*100)}%"></i></span><span class="v">${x.v} XP</span></div>`).join("")})()}`:"";
+ const sw=db.children.length>1?`<div class="sw2">${db.children.map(x=>`<button class="${x.id===c.id?"on":""}" data-a="gz" data-v="${x.id}">${esc(x.name)}</button>`).join("")}</div>`:"";
+ return`<div class="news"><div class="mast"><small>The Real Life Growth</small><b>THE GROWTH GAZETTE</b><small>Week of ${range} · Edition No. ${ed}</small></div>${sw}
+ <span class="tag">THIS WEEK'S TOP STORY</span><h1>${head}</h1><p class="dek">${dek}</p>${lead}
+ ${none?"":`<div class="nums"><div><b>${D.xp}</b><small>XP earned</small></div><div><b>${D.days}/7</b><small>active days</small></div><div><b>${fmtMin(D.mins)}</b><small>time logged</small></div><div><b>${D.cur.length}</b><small>activities</small></div></div>`}
+ ${time}${chart}${car}${chal}${fam}
+ <h4>Dinner table question</h4><p><i>“${esc(q)}”</i></p>
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="gzshare" data-v="${c.id}" style="width:auto">📤 Share</button><button class="btn s" data-a="close" style="width:auto">Close</button></div></div>`}
+function gzText(c){const D=gzData(c),K=gzCareers(c,D),f=Object.entries(K.src).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ return"📰 The Growth Gazette: "+c.name+"\nWeek of "+gfmt(Date.now()-6*864e5)+" – "+gfmt(Date.now())+"\n\n"+D.cur.length+" activities · "+D.days+"/7 active days · "+fmtMin(D.mins)+" · "+D.xp+" XP\n"+(D.top.length?"Top skills: "+D.top.slice(0,3).map(x=>x[0]).join(", ")+"\n":"")+(K.list.length?"Interests to explore: "+K.list.map(o=>o.x[1]).join(", ")+" (skills: "+f.join(", ")+")\n":"")+"\nReal Life Growth"}
+function gazetteBanner(c){if(db.repSeen===wkKey()||!gzData(c).cur.length)return"";return`<button class="gzb" data-a="gazette"><span class="e">📰</span><span><b>Your weekly Growth Gazette is out!</b><small>See what grew this week and what it shows.</small></span></button>`}
+function gazetteCard(c){return`${(()=>`<div class="sec"><span style="background:#fff3c4">📰</span><h3>Weekly Gazette</h3></div>`)()}<button class="gzb" data-a="gazette"><span class="e">📰</span><span><b>The Growth Gazette</b><small>A weekly news-style report: growth, how time was spent, and the interests it shows.</small></span></button>`}
 function ideasView(){
  if(!ik)return`<div class="page"><h2>💡 Ideas</h2><p class="sub" style="margin:0 4px 12px">Tap a picture for tons of ways to grow that skill, plus 🎬 videos to watch!</p><div class="tiles">${[...BASE,...(kid().added||[]).filter(n=>kid().skills.some(x=>x.name===n))].map(n=>`<button class="tile" data-a="ik" data-v="${esc(n)}" style="background:${tint(n)}"><span class="e">${emoji(n)}</span><b>${esc(n)}</b><small>${ideasAll(n).length} ideas</small></button>`).join("")}</div><h3>✨ New skill ideas</h3><p class="sub" style="margin:0 4px 8px">Tap ＋ to add a skill to your Skills tab, or make your own!</p><div class="tiles"><button class="tile" data-a="custom" style="background:#fff8e1;border:3px dashed var(--sun)"><span class="e">➕</span><b>Make my own</b><small>Create a skill</small></button>${[...Object.keys(kid().custom||{}),...EXTRA].filter(n=>!kid().skills.some(x=>x.name===n)).map(addTile).join("")}</div></div>`;
  const L=ideasAll(ik);
@@ -551,10 +693,11 @@ function xpFor(m){return Math.min(60,Math.max(5,Math.round(5+Math.min(m,180)/5))
 function commit(c,text,minutes,items,fixed,quiet){
  const before=BADGES.filter(b=>b[3](c)).map(b=>b[1]),l0=lvl(c.xp);
  items.forEach(i=>{if(!c.skills.some(s=>s.name===i.n))c.skills.push({name:i.n,xp:0})});
- const full=fixed||xpFor(minutes),cap=0,xp=cap?Math.min(full,Math.max(0,cap-todayXP(c))):full,aw={};
+ const wt=fixed?{m:1,why:[]}:weightOf(text),full=fixed||Math.round(xpFor(minutes)*wt.m),cap=0,xp=cap?Math.min(full,Math.max(0,cap-todayXP(c))):full,aw={};
  if(xp>0){items.forEach(i=>{aw[i.n]=Math.max(1,Math.round(xp*Math.min(1,i.s)));c.skills.find(s=>s.name===i.n).xp+=aw[i.n]});c.xp+=xp}
- c.activities.push({id:uid(),text,minutes,xp,skills:items.map(i=>i.n),skillAwards:aw,date:new Date().toISOString()});
+ c.activities.push({id:uid(),text,minutes,xp,bonus:wt.m>1?wt.m:undefined,skills:items.map(i=>i.n),skillAwards:aw,date:new Date().toISOString()});
  save();const l1=lvl(c.xp),nb=BADGES.filter(b=>b[3](c)&&!before.includes(b[1]));
+ if(!quiet&&wt.m>1)setTimeout(()=>toast("⭐ Counted extra for "+wt.why.join(" + ")+"!"),1400);
  if(!quiet)celebrate(c,xp,items.map(i=>({n:i.n,gain:aw[i.n]||0})).sort((a,b)=>b.gain-a.gain),l1>l0?l1:0,nb);return xp}
 /* Celebration: pops in at the top, never blocks the screen, then goes away on its own (tap to dismiss early). */
 function celebrate(c,xp,gains,up,nb){
@@ -578,8 +721,8 @@ const QMS=864e5,shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.
 function questsToday(c){const N=QUESTS.length,now=Date.now();let q=c.qd;
  if(!q.start||now>=q.start+QMS)c.qd=q={start:now,ids:[],shown:[],prev:(q.shown||[]).slice(),order:shuf([...Array(N).keys()])};
  if(!q.order||q.order.length!==N)q.order=shuf([...Array(N).keys()]);q.prev=q.prev||[];q.shown=q.shown||[];q.ids=q.ids||[];
- const out=[];for(const id of q.order){if(out.length>=3)break;if(!q.ids.includes(id)&&!q.prev.includes(id))out.push(id)}
- for(const id of q.order){if(out.length>=3)break;if(!q.ids.includes(id)&&!out.includes(id))out.push(id)}
+ const out=[];for(const id of q.order){if(out.length>=3)break;if(!q.ids.includes(id)&&!q.prev.includes(id)&&!(q.skip||[]).includes(id))out.push(id)}
+ for(const id of q.order){if(out.length>=3)break;if(!q.ids.includes(id)&&!out.includes(id)&&!(q.skip||[]).includes(id))out.push(id)}
  out.forEach(id=>{if(!q.shown.includes(id))q.shown.push(id)});return out}
 const qLeft=c=>Math.max(0,(c.qd.start||0)+QMS-Date.now()),qFmt=ms=>{const m=Math.ceil(ms/6e4),h=Math.floor(m/60);return h?h+"h "+(m%60)+"m":m+" min"};
 let an={list:[],clues:[]};
@@ -664,6 +807,8 @@ function grownView(c){
  <div class="card"><b>Conversation starter</b><p style="margin:6px 0;font-size:17px;font-weight:700">${esc(st)}</p><button class="btn s" data-a="shuf">🎲 Another one</button><small class="sub" style="display:block;margin-top:6px">${pool.length} starters and counting!</small>${tk?`<small class="sub">Or ask about ${emoji(tk)} ${esc(tk)}: "What is one thing you would teach a friend about it?"</small>`:""}</div>
  ${sec("🌱","#dcf7ea","Skills to nurture")}
  <p class="sub" style="margin:0 4px 8px">The least-grown skills, each with an easy idea to try together. Tap to log it.</p>${low.map(([n])=>{const L=ideasAll(n),i=L[di%L.length];return`<button class="quest" data-a="idea" data-v="${esc(i)}" data-s="${esc(n)}"><span class="e">${emoji(n)}</span><span class="g">${esc(i)}<small>${esc(n)}</small></span></button>`}).join("")}
+  ${gazetteCard(c)}
+  ${growthHTML(c)}
   ${sec("🎁","#ffe3ea","Parent bonus quests")}
  <div class="card"><small class="sub">Add a parent bonus quest. It shows up on the Home page in Today's quests, worth the XP you pick. When your child finishes it, they earn the bonus XP. Finished ones move to Activity history after 24 hours.</small>
  ${(c.rewards||[]).filter(r=>!r.done||Date.now()-(r.doneAt||0)<864e5).map(r=>`<div class="act" style="margin-top:8px;background:${r.done?"#eafff6":"#fff8e1"}"><b>🎁 ${esc(r.name)}</b> <small>· +${rwXP(r)} XP</small><br><small>${r.done?"✅ Completed":"⏳ Showing on Home in Today's quests"}</small><div class="row"><button class="btn r" data-a="delrw" data-v="${r.id}">Remove</button></div></div>`).join("")}
@@ -680,7 +825,7 @@ function view(){const c=kid(),l=lvl(c.xp),p=pet(c);let h="";
   const sp=SPONSORS.length?SPONSORS[Math.floor(Date.now()/864e5)%SPONSORS.length]:null;
   h=`<div class="top"><h1>🌱 Real Life Growth</h1><div class="chips"><span class="pill">🔥 ${streak(c)} day streak</span><span class="pill">⭐ ${c.xp} XP</span></div>${db.children.length>1?`<div class="sw">${db.children.map(x=>`<button class="swb ${x.id===aid?"on":""}" data-a="who" data-v="${x.id}">${avatar(x.kind,30)}<span>${esc(x.name)}</span></button>`).join("")}</div>`:""}</div>
   <div class="hero">${petHTML(c,l)}<h2>${esc(c.name)}</h2><p class="sub">Level ${l} · ${ttl(c,l)}</p><p class="sub" style="color:var(--grape);margin-top:4px">${stage(l)}${esc((PERS[c.kind]||PERS.boy)[0])} says: “${esc((PERS[c.kind]||PERS.boy)[1])}”</p><div class="bar"><b style="width:${pct}%"></b></div><p class="sub">${l>=26?"Max level!":(nx-c.xp)+" XP to level "+(l+1)+" · adds "+nextAdd(l)}</p></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h3 style="margin:0">Today's quests</h3><button class="btn s" data-a="shufq">🎲 New quests</button></div><div class="qtimer" style="margin:6px 4px 10px"><div class="bar" style="height:10px;margin:0"><b id="qtb" style="width:${qLeft(c)/QMS*100}%"></b></div><small class="sub" id="qtt">⏳ ${qFmt(qLeft(c))} left · new quests then</small></div>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}${rewardCard(c)}
+  ${gazetteBanner(c)}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h3 style="margin:0">Today's quests</h3><button class="btn s" data-a="shufq">🎲 New quests</button></div><div class="qtimer" style="margin:6px 4px 10px"><div class="bar" style="height:10px;margin:0"><b id="qtb" style="width:${qLeft(c)/QMS*100}%"></b></div><small class="sub" id="qtt">⏳ ${qFmt(qLeft(c))} left · new quests then</small></div><small class="sub" style="display:block;margin:-4px 4px 8px">👈 Doesn't fit today? Slide a quest to the side to skip it.</small>${qs.map(i=>{const q=QUESTS[i],d=c.qd.ids.includes(i);return`<button class="quest ${d?"done":""}" data-a="quest" data-v="${i}"><span class="e">${d?"✅":emoji(q[1])}</span><span class="g">${q[0]}<small>${q[1]} · +10 XP</small></span></button>`}).join("")}${rewardCard(c)}
   <h3>Recent growth</h3>${c.activities.slice(-3).reverse().map(a=>`<div class="act"><b>${esc(a.text)}</b><br><small>+${a.xp} XP · ${a.skills.map(esc).join(", ")}</small></div>`).join("")||'<p class="sub" style="padding:0 4px">Nothing yet. Tap the red + to log your first activity!</p>'}
   ${sp?`<h3>Near you</h3>${sponCard(sp)}`:""}`}
  if(tab==="ideas")h=ideasView();
@@ -722,7 +867,7 @@ document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.
  else if(a==="chars")ov(charSheet())
  else if(a==="seeideas"){closeOv();ik=v;go("ideas")}
  else if(a==="resetk"){const k=db.children.find(x=>x.id===v);if(!k)return;askC("Reset all progress for "+k.name+"?",()=>{Object.assign(k,{xp:0,activities:[],qd:{},rewards:[]});k.skills.forEach(s=>s.xp=0);save();render();toast(k.name+" was reset")},"Reset")}
- else if(a==="shufq"){const cur=questsToday(c);c.qd.prev=[...new Set([...c.qd.prev,...cur])];c.qd.order=shuf([...Array(QUESTS.length).keys()]);save();render();toast("Fresh quests! 🎲")}
+ else if(a==="shufq"){askC("Swap today's quests for brand new ones?",()=>{const cur=questsToday(c);c.qd.prev=[...new Set([...c.qd.prev,...cur])];c.qd.order=shuf([...Array(QUESTS.length).keys()]);save();render();toast("Fresh quests! 🎲")},"Yes, new quests")}
  else if(a==="tour"){tourStep=0;tourName="";tourKind=null;ov(tourHTML())}
  else if(a==="tkind"){const i=document.getElementById("tourname");if(i)tourName=i.value;tourKind=v;ov(tourHTML())}
  else if(a==="tourback"){tourStep=Math.max(0,tourStep-1);ov(tourHTML())}
@@ -733,6 +878,10 @@ document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.
  else if(a==="careers")ov(careerSheet())
  else if(a==="career")ov(careerDetail(v))
  else if(a==="cskill"){closeOv();ik=v;go("ideas")}
+ else if(a==="gazette"){db.repSeen=wkKey();save();ov(gazetteHTML(c));if(tab==="home")render()}
+ else if(a==="gz"){const k=db.children.find(x=>x.id===v)||c;ov(gazetteHTML(k))}
+ else if(a==="gzshare"){const k=db.children.find(x=>x.id===v)||c,tx=gzText(k);if(navigator.share)navigator.share({title:"The Growth Gazette",text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>toast("Copied! Paste it anywhere 📋"),()=>toast("Couldn't copy"));else toast("Sharing isn't available here")}
+ else if(a==="grange"){gr=+v;render()}
  else if(a==="addsheet")ov(addSheet())
  else if(a==="addsk"){if(!c.skills.some(x=>x.name===v)){c.skills.push({name:v,xp:0});if(!c.added.includes(v))c.added.push(v)}save();render();ov(tipsHTML(v,true))}
  else if(a==="shuf"){const pl=startPool(c);let t;do{t=pl[Math.floor(Math.random()*pl.length)]}while(pl.length>1&&t===stTxt);stTxt=t;stK=c.id;render()}
@@ -766,6 +915,7 @@ document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.
 });
 setInterval(()=>{if(tab!=="home")return;const c=kid();questsToday(c);const l=qLeft(c),b=document.getElementById("qtb"),t=document.getElementById("qtt");if(l<=0||!b){render();return}b.style.width=l/QMS*100+"%";t.textContent="⏳ "+qFmt(l)+" left · new quests then"},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab==="home")render()});
+backfillLearn();
 render();
 if(!db.tour){db.tour=true;save();tourStep=0;ov(tourHTML())}
 </script></body></html>
